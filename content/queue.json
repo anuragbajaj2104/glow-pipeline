@@ -1104,5 +1104,1138 @@
       "#amazonfinds",
       "#aiinfluencer"
     ]
+  },
+  {
+    "id": 26,
+    "status": "queued",
+    "format": "list",
+    "kicker": "Party season",
+    "hook": {
+      "text": "New Year party: budget glow look",
+      "vo": "New Year party है? Budget में glow look ऐसे!"
+    },
+    "cards": [
+      {
+        "title": "Primer",
+        "sub": "Makeup smooth baithta hai",
+        "vo": "एक, primer, makeup smooth बैठता है।",
+        "query": "face primer",
+        "foot": ""
+      },
+      {
+        "title": "Highlighter",
+        "sub": "Cheekbones pe thoda sa",
+        "vo": "दो, highlighter, cheekbones पर थोड़ा सा।",
+        "query": "highlighter makeup",
+        "foot": ""
+      },
+      {
+        "title": "Glitter eyeliner",
+        "sub": "Party ke liye ek pop",
+        "vo": "तीन, glitter eyeliner, party वाला pop.",
+        "query": "glitter eyeliner",
+        "foot": ""
+      },
+      {
+        "title": "Makeup remover",
+        "sub": "Raat ko makeup utaarna mat bhoolo",
+        "vo": "चार, makeup remover, रात को ज़रूर।",
+        "query": "makeup remover micellar water",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "PARTY"
+    },
+    "caption_body": "Primer, highlighter, glitter liner aur makeup remover: New Year party ke liye budget glow kit.",
+    "hashtags": [
+      "#partymakeup",
+      "#newyearlook",
+      "#budgetmakeup",
+      "#amazonfinds"
+    ],
+    "set": "vanity"
+  },
+  {
+    "id": 27,
+    "status": "queued",
+    "format": "decoder",
+    "kicker": "Ingredient decoder",
+    "hook": {
+      "text": "Hyaluronic acid: paani wala magnet",
+      "vo": "Hyaluronic acid क्या करता है? Simple में समझो।"
+    },
+    "cards": [
+      {
+        "title": "Paani ka magnet",
+        "sub": "Skin mein moisture kheench ke rakhta hai",
+        "vo": "ये skin में पानी खींच के रखता है।",
+        "query": "hyaluronic acid serum",
+        "foot": ""
+      },
+      {
+        "title": "Geeli skin pe lagao",
+        "sub": "Face dhone ke turant baad",
+        "vo": "Face धोने के बाद, हल्की गीली skin पर लगाओ।",
+        "query": "hyaluronic acid serum for dry skin",
+        "foot": ""
+      },
+      {
+        "title": "Upar se moisturiser",
+        "sub": "Warna winter mein ulta dry lag sakta hai",
+        "vo": "ऊपर से moisturiser, ताकि नमी अंदर रहे।",
+        "query": "moisturiser for dry skin",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "HYDRATE"
+    },
+    "caption_body": "Hyaluronic acid skin mein paani pakad ke rakhta hai. Geeli skin pe lagao aur upar se moisturiser lock karo.",
+    "hashtags": [
+      "#hyaluronicacid",
+      "#skincareindia",
+      "#budgetskincare",
+      "#ingredients"
+    ]
+  },
+  {
+    "id": 28,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Lip haul",
+    "hook": {
+      "text": "Winter lip care: 4 budget picks",
+      "vo": "फटे होंठ? चार budget lip picks!"
+    },
+    "cards": [
+      {
+        "title": "Lip scrub",
+        "sub": "Hafte mein 1-2 baar",
+        "vo": "एक, lip scrub.",
+        "query": "lip scrub",
+        "foot": ""
+      },
+      {
+        "title": "Tinted lip balm",
+        "sub": "Colour + care",
+        "vo": "दो, tinted lip balm.",
+        "query": "tinted lip balm",
+        "foot": ""
+      },
+      {
+        "title": "Lip sleeping mask",
+        "sub": "Raat bhar ka care",
+        "vo": "तीन, lip sleeping mask.",
+        "query": "lip sleeping mask",
+        "foot": ""
+      },
+      {
+        "title": "SPF lip balm",
+        "sub": "Din mein dhoop se bachao",
+        "vo": "चार, SPF lip balm.",
+        "query": "spf lip balm",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "LIPS",
+      "vo": "LIPS comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Scrub, tinted balm, sleeping mask aur SPF balm: winter lips ke 4 budget picks.",
+    "hashtags": [
+      "#lipcare",
+      "#winterskincare",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "vanity"
+  },
+  {
+    "id": 29,
+    "status": "queued",
+    "format": "myth",
+    "kicker": "Myth buster",
+    "hook": {
+      "text": "Oily skin ko moisturiser nahi chahiye? Galat!",
+      "vo": "Oily skin को moisturiser नहीं चाहिए? गलत!"
+    },
+    "cards": [
+      {
+        "title": "Dry hone pe zyada oil",
+        "sub": "Skin dehydrated ho to oil badhta hai",
+        "vo": "Skin dry हो, तो वो और oil बनाती है।",
+        "query": "oil free moisturiser",
+        "foot": ""
+      },
+      {
+        "title": "Gel moisturiser lo",
+        "sub": "Halka, chipchipa nahi",
+        "vo": "Light gel moisturiser चुनो।",
+        "query": "gel moisturiser for oily skin",
+        "foot": ""
+      },
+      {
+        "title": "'Non-comedogenic' dekho",
+        "sub": "Pores block na ho",
+        "vo": "Label पर non-comedogenic देखो।",
+        "query": "non comedogenic moisturizer",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "OILY"
+    },
+    "caption_body": "Oily skin ko bhi hydration chahiye. Light gel moisturiser jo non-comedogenic ho, wahi best start hai.",
+    "hashtags": [
+      "#oilyskin",
+      "#skincaremyths",
+      "#budgetskincare",
+      "#skincareindia"
+    ]
+  },
+  {
+    "id": 30,
+    "status": "queued",
+    "format": "tips",
+    "kicker": "Shaadi tips",
+    "hook": {
+      "text": "Shaadi ke function mein makeup tike, kaise?",
+      "vo": "Function में makeup लंबा टिके, तीन tricks!"
+    },
+    "cards": [
+      {
+        "title": "Primer se shuru",
+        "sub": "Base smooth, makeup zyada tikta hai",
+        "vo": "Primer से शुरू करो।",
+        "query": "makeup primer long lasting",
+        "foot": ""
+      },
+      {
+        "title": "Powder se set karo",
+        "sub": "T-zone pe halka sa",
+        "vo": "T-zone पर हल्का powder.",
+        "query": "translucent setting powder",
+        "foot": ""
+      },
+      {
+        "title": "Setting spray last mein",
+        "sub": "Sab lock ho jaata hai",
+        "vo": "आखिर में setting spray.",
+        "query": "makeup setting spray long lasting",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "TIKAO"
+    },
+    "caption_body": "Primer, powder aur setting spray: shaadi function mein makeup tikane ke 3 steps.",
+    "hashtags": [
+      "#weddingmakeup",
+      "#makeuptips",
+      "#budgetmakeup",
+      "#shaadiseason"
+    ]
+  },
+  {
+    "id": 31,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Hair haul",
+    "hook": {
+      "text": "Winter hair care: 4 budget picks",
+      "vo": "Winter hair care के चार budget picks!"
+    },
+    "cards": [
+      {
+        "title": "Hair oil",
+        "sub": "Wash se pehle champi",
+        "vo": "एक, hair oil.",
+        "query": "hair oil for dry hair",
+        "foot": ""
+      },
+      {
+        "title": "Sulphate-free shampoo",
+        "sub": "Gentle wash",
+        "vo": "दो, sulphate-free shampoo.",
+        "query": "sulphate free shampoo",
+        "foot": ""
+      },
+      {
+        "title": "Hair mask",
+        "sub": "Hafte mein ek baar",
+        "vo": "तीन, hair mask.",
+        "query": "hair mask for dry frizzy hair",
+        "foot": ""
+      },
+      {
+        "title": "Wide-tooth comb",
+        "sub": "Kam tootna",
+        "vo": "चार, wide-tooth comb.",
+        "query": "wide tooth comb",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "HAIR",
+      "vo": "HAIR comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Hair oil, sulphate-free shampoo, hair mask aur wide-tooth comb: winter hair ke 4 budget basics.",
+    "hashtags": [
+      "#haircare",
+      "#winterhaircare",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "shelf"
+  },
+  {
+    "id": 32,
+    "status": "queued",
+    "format": "list",
+    "kicker": "Under 199",
+    "hook": {
+      "text": "Rs 199 ke andar: 4 skincare cheezein",
+      "vo": "199 के अंदर चार skincare चीज़ें!"
+    },
+    "cards": [
+      {
+        "title": "Lip balm",
+        "sub": "Har bag ka basic",
+        "vo": "एक, lip balm.",
+        "query": "lip balm under 200",
+        "foot": ""
+      },
+      {
+        "title": "Sheet mask",
+        "sub": "Ek self-care raat",
+        "vo": "दो, sheet mask.",
+        "query": "sheet mask single",
+        "foot": ""
+      },
+      {
+        "title": "Mini face wash",
+        "sub": "Travel size",
+        "vo": "तीन, travel size face wash.",
+        "query": "travel size face wash",
+        "foot": ""
+      },
+      {
+        "title": "Petroleum jelly",
+        "sub": "Lips, heels, cuticles",
+        "vo": "चार, petroleum jelly, multi-use.",
+        "query": "petroleum jelly",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "199"
+    },
+    "caption_body": "Lip balm, sheet mask, mini face wash aur petroleum jelly. Prices badalte rehte hain, Amazon pe check karo.",
+    "hashtags": [
+      "#under199",
+      "#budgetskincare",
+      "#amazonfinds",
+      "#skincareindia"
+    ]
+  },
+  {
+    "id": 33,
+    "status": "queued",
+    "format": "decoder",
+    "kicker": "Ingredient decoder",
+    "hook": {
+      "text": "SPF 30 vs SPF 50: kya farak?",
+      "vo": "SPF तीस और पचास में क्या फ़र्क है?"
+    },
+    "cards": [
+      {
+        "title": "SPF 30 ~97% UVB rokta hai",
+        "sub": "SPF 50 ~98%",
+        "vo": "SPF तीस लगभग सत्तानवे प्रतिशत, पचास लगभग अट्ठानवे।",
+        "query": "sunscreen spf 30",
+        "foot": ""
+      },
+      {
+        "title": "Asli farak: kitna lagaya",
+        "sub": "Do ungli bhar, poore face pe",
+        "vo": "असली फ़र्क, कितना लगाया। दो उंगली भर।",
+        "query": "sunscreen spf 50",
+        "foot": ""
+      },
+      {
+        "title": "Har 2-3 ghante dobara",
+        "sub": "Bahar ho to re-apply",
+        "vo": "बाहर हो, तो दो-तीन घंटे में दोबारा।",
+        "query": "sunscreen stick",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "SPF50"
+    },
+    "caption_body": "SPF 30 aur 50 mein farak chhota hai. Zyada farak quantity aur re-apply se padta hai.",
+    "hashtags": [
+      "#sunscreen",
+      "#spf",
+      "#skincareindia",
+      "#ingredients"
+    ]
+  },
+  {
+    "id": 34,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Secret Santa haul",
+    "hook": {
+      "text": "Secret Santa under budget: 4 ideas",
+      "vo": "Secret Santa के चार budget ideas!"
+    },
+    "cards": [
+      {
+        "title": "Scented candle",
+        "sub": "Har kisi ko pasand",
+        "vo": "एक, scented candle.",
+        "query": "scented candle gift",
+        "foot": ""
+      },
+      {
+        "title": "Hand cream trio",
+        "sub": "Winter-friendly",
+        "vo": "दो, hand cream set.",
+        "query": "hand cream gift set",
+        "foot": ""
+      },
+      {
+        "title": "Claw clips set",
+        "sub": "Cute aur kaam ki",
+        "vo": "तीन, claw clips.",
+        "query": "claw clips set",
+        "foot": ""
+      },
+      {
+        "title": "Bath bombs",
+        "sub": "Self-care gift",
+        "vo": "चार, bath bombs.",
+        "query": "bath bombs gift set",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "SANTA",
+      "vo": "SANTA comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Candle, hand cream set, claw clips aur bath bombs: Secret Santa ke budget gift ideas.",
+    "hashtags": [
+      "#secretsanta",
+      "#giftideas",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "mirror"
+  },
+  {
+    "id": 35,
+    "status": "queued",
+    "format": "routine",
+    "kicker": "Oily skin routine",
+    "hook": {
+      "text": "Oily skin? Bas 3 steps",
+      "vo": "Oily skin? बस तीन steps."
+    },
+    "cards": [
+      {
+        "title": "Step 1: Gel face wash",
+        "sub": "Din mein 2 baar, zyada nahi",
+        "vo": "एक, gel face wash, दिन में दो बार।",
+        "query": "gel face wash for oily skin",
+        "foot": ""
+      },
+      {
+        "title": "Step 2: Niacinamide serum",
+        "sub": "Oil control ke liye popular",
+        "vo": "दो, niacinamide serum.",
+        "query": "niacinamide serum",
+        "foot": ""
+      },
+      {
+        "title": "Step 3: Gel sunscreen",
+        "sub": "Matte finish wala",
+        "vo": "तीन, gel sunscreen.",
+        "query": "gel sunscreen for oily skin",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "OIL"
+    },
+    "caption_body": "Gel face wash, niacinamide serum aur gel sunscreen: oily skin ka simple 3-step routine. Naya active? Patch test karo.",
+    "hashtags": [
+      "#oilyskin",
+      "#skincareroutine",
+      "#budgetskincare",
+      "#niacinamide"
+    ]
+  },
+  {
+    "id": 36,
+    "status": "queued",
+    "format": "trend",
+    "kicker": "Trend alert",
+    "hook": {
+      "text": "'Skin cycling' kya hai?",
+      "vo": "Skin cycling trend क्या है? समझो।"
+    },
+    "cards": [
+      {
+        "title": "Actives ko baari-baari",
+        "sub": "Har raat sab ek saath nahi",
+        "vo": "हर रात सब actives नहीं, बारी-बारी।",
+        "query": "retinol serum beginners",
+        "foot": ""
+      },
+      {
+        "title": "Rest nights zaroori",
+        "sub": "Bas moisturiser, skin ko break",
+        "vo": "बीच में rest night, बस moisturiser.",
+        "query": "barrier repair moisturiser",
+        "foot": ""
+      },
+      {
+        "title": "Beginners: dhire shuru",
+        "sub": "Hafte mein 1-2 raat",
+        "vo": "शुरुआत में हफ्ते में एक-दो रात।",
+        "query": "gentle exfoliating serum",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "CYCLE"
+    },
+    "caption_body": "Skin cycling: actives baari-baari, beech mein rest nights. Beginners dhire shuru karein aur patch test zaroor.",
+    "hashtags": [
+      "#skincycling",
+      "#skincaretrends",
+      "#skincareindia",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 37,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Travel haul",
+    "hook": {
+      "text": "Shaadi travel kit: 4 budget picks",
+      "vo": "Shaadi travel kit के चार picks!"
+    },
+    "cards": [
+      {
+        "title": "Travel bottles set",
+        "sub": "Apna face wash saath",
+        "vo": "एक, travel bottles.",
+        "query": "travel bottles set",
+        "foot": ""
+      },
+      {
+        "title": "Makeup pouch",
+        "sub": "Sab ek jagah",
+        "vo": "दो, makeup pouch.",
+        "query": "makeup pouch organiser",
+        "foot": ""
+      },
+      {
+        "title": "Mini dry shampoo",
+        "sub": "Quick fresh hair",
+        "vo": "तीन, dry shampoo.",
+        "query": "dry shampoo",
+        "foot": ""
+      },
+      {
+        "title": "Wet wipes",
+        "sub": "Har kaam mein",
+        "vo": "चार, wet wipes.",
+        "query": "face wet wipes",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "TRAVEL",
+      "vo": "TRAVEL comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Travel bottles, makeup pouch, dry shampoo aur wipes: shaadi travel kit, budget mein.",
+    "hashtags": [
+      "#travelkit",
+      "#shaadiseason",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "vanity"
+  },
+  {
+    "id": 38,
+    "status": "queued",
+    "format": "compare",
+    "kicker": "Smart choice",
+    "hook": {
+      "text": "Face wash: gel vs cream, kaunsa tumhara?",
+      "vo": "Gel या cream face wash, कौन सा तुम्हारा?"
+    },
+    "cards": [
+      {
+        "title": "Oily skin: gel",
+        "sub": "Fresh feel, oil kam",
+        "vo": "Oily skin? Gel face wash.",
+        "query": "gel face wash",
+        "foot": ""
+      },
+      {
+        "title": "Dry skin: cream",
+        "sub": "Wash ke baad kheechav nahi",
+        "vo": "Dry skin? Cream face wash.",
+        "query": "cream face wash for dry skin",
+        "foot": ""
+      },
+      {
+        "title": "Sensitive: fragrance-free",
+        "sub": "Label pe dekho",
+        "vo": "Sensitive skin? Fragrance-free.",
+        "query": "fragrance free face wash",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "WASH"
+    },
+    "caption_body": "Oily ke liye gel, dry ke liye cream, sensitive ke liye fragrance-free. Mehenga nahi, sahi type lo.",
+    "hashtags": [
+      "#facewash",
+      "#skincaretips",
+      "#budgetskincare",
+      "#skincareindia"
+    ]
+  },
+  {
+    "id": 39,
+    "status": "queued",
+    "format": "list",
+    "kicker": "Winter body care",
+    "hook": {
+      "text": "Winter body care: 4 budget basics",
+      "vo": "Winter body care के चार basics!"
+    },
+    "cards": [
+      {
+        "title": "Body lotion",
+        "sub": "Nahane ke turant baad",
+        "vo": "एक, body lotion, नहाने के बाद।",
+        "query": "body lotion for dry skin",
+        "foot": ""
+      },
+      {
+        "title": "Body oil",
+        "sub": "Extra dry jagah pe",
+        "vo": "दो, body oil.",
+        "query": "body oil for dry skin",
+        "foot": ""
+      },
+      {
+        "title": "Loofah",
+        "sub": "Gentle exfoliation",
+        "vo": "तीन, loofah, हल्के हाथ से।",
+        "query": "loofah",
+        "foot": ""
+      },
+      {
+        "title": "Elbow-knee cream",
+        "sub": "Kaali, rukhi skin ke liye",
+        "vo": "चार, elbow-knee cream.",
+        "query": "elbow knee cream",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "BODY"
+    },
+    "caption_body": "Lotion, body oil, loofah aur elbow-knee cream: winter body care ke 4 budget basics.",
+    "hashtags": [
+      "#bodycare",
+      "#winterskincare",
+      "#budgetskincare",
+      "#amazonfinds"
+    ]
+  },
+  {
+    "id": 40,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Makeup basics haul",
+    "hook": {
+      "text": "Makeup beginner? 4 budget basics",
+      "vo": "Makeup beginner? चार budget basics!"
+    },
+    "cards": [
+      {
+        "title": "BB cream",
+        "sub": "Halka coverage",
+        "vo": "एक, BB cream.",
+        "query": "bb cream",
+        "foot": ""
+      },
+      {
+        "title": "Kajal",
+        "sub": "Instant fresh look",
+        "vo": "दो, kajal.",
+        "query": "kajal",
+        "foot": ""
+      },
+      {
+        "title": "Mascara",
+        "sub": "Lashes ka lift",
+        "vo": "तीन, mascara.",
+        "query": "mascara",
+        "foot": ""
+      },
+      {
+        "title": "Lip and cheek tint",
+        "sub": "Do kaam ek mein",
+        "vo": "चार, lip और cheek tint.",
+        "query": "lip and cheek tint",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "BASIC",
+      "vo": "BASIC comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "BB cream, kajal, mascara aur lip-cheek tint: makeup beginners ke liye 4 budget basics.",
+    "hashtags": [
+      "#makeupforbeginners",
+      "#budgetmakeup",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "vanity"
+  },
+  {
+    "id": 41,
+    "status": "queued",
+    "format": "myth",
+    "kicker": "Myth buster",
+    "hook": {
+      "text": "Zyada face wash = zyada saaf skin? Galat!",
+      "vo": "बार-बार face wash, ज़्यादा साफ़ skin? गलत!"
+    },
+    "cards": [
+      {
+        "title": "Natural oils chhin jaate hain",
+        "sub": "Skin dry aur irritated",
+        "vo": "बार-बार धोने से natural oils चले जाते हैं।",
+        "query": "gentle face wash",
+        "foot": ""
+      },
+      {
+        "title": "Din mein 2 baar kaafi",
+        "sub": "Subah aur raat",
+        "vo": "दिन में दो बार काफ़ी है।",
+        "query": "mild face cleanser",
+        "foot": ""
+      },
+      {
+        "title": "Gym ke baad? Bas paani",
+        "sub": "Ya micellar water",
+        "vo": "बीच में, बस पानी या micellar water.",
+        "query": "micellar water",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "CLEAN"
+    },
+    "caption_body": "Din mein 2 baar face wash kaafi hai. Zyada dhone se skin ka natural oil chala jaata hai.",
+    "hashtags": [
+      "#skincaremyths",
+      "#facewash",
+      "#skincareindia",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 42,
+    "status": "queued",
+    "format": "tips",
+    "kicker": "Sale tips",
+    "hook": {
+      "text": "Sale mein fake product se kaise bacho?",
+      "vo": "Sale में fake product से कैसे बचो? तीन tips!"
+    },
+    "cards": [
+      {
+        "title": "Seller name check karo",
+        "sub": "Brand ka official store?",
+        "vo": "Seller का नाम check करो।",
+        "query": "skincare official store",
+        "foot": ""
+      },
+      {
+        "title": "Reviews ki photos dekho",
+        "sub": "Sirf stars nahi",
+        "vo": "Reviews की photos देखो।",
+        "query": "skincare best seller",
+        "foot": ""
+      },
+      {
+        "title": "Bahut sasta? Ruko",
+        "sub": "Market price se compare karo",
+        "vo": "बहुत सस्ता? रुको, compare करो।",
+        "query": "skincare combo",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "REAL"
+    },
+    "caption_body": "Seller name, review photos aur price comparison: sale mein fake se bachne ke 3 tips.",
+    "hashtags": [
+      "#shoppingtips",
+      "#amazonsale",
+      "#skincareindia",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 43,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Self-care haul",
+    "hook": {
+      "text": "Sunday self-care: 4 budget picks",
+      "vo": "Sunday self-care के चार picks!"
+    },
+    "cards": [
+      {
+        "title": "Clay mask",
+        "sub": "Hafte mein ek baar",
+        "vo": "एक, clay mask.",
+        "query": "clay face mask",
+        "foot": ""
+      },
+      {
+        "title": "Under-eye patches",
+        "sub": "Fresh aankhein",
+        "vo": "दो, under-eye patches.",
+        "query": "under eye patches",
+        "foot": ""
+      },
+      {
+        "title": "Satin pillowcase",
+        "sub": "Baal aur skin pe gentle",
+        "vo": "तीन, satin pillowcase.",
+        "query": "satin pillowcase",
+        "foot": ""
+      },
+      {
+        "title": "Foot peel mask",
+        "sub": "Soft heels",
+        "vo": "चार, foot peel mask.",
+        "query": "foot peel mask",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "SUNDAY",
+      "vo": "SUNDAY comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Clay mask, eye patches, satin pillowcase aur foot mask: budget Sunday self-care.",
+    "hashtags": [
+      "#selfcaresunday",
+      "#selfcare",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "mirror"
+  },
+  {
+    "id": 44,
+    "status": "queued",
+    "format": "decoder",
+    "kicker": "Ingredient decoder",
+    "hook": {
+      "text": "Retinol: beginners ke liye 3 rules",
+      "vo": "Retinol शुरू करना है? तीन rules!"
+    },
+    "cards": [
+      {
+        "title": "Sirf raat ko",
+        "sub": "Dhoop mein sensitive",
+        "vo": "Retinol सिर्फ़ रात को।",
+        "query": "retinol serum for beginners",
+        "foot": ""
+      },
+      {
+        "title": "Low % se shuru",
+        "sub": "Hafte mein 2 baar",
+        "vo": "Low percent, हफ्ते में दो बार।",
+        "query": "retinol 0.3",
+        "foot": ""
+      },
+      {
+        "title": "Subah sunscreen must",
+        "sub": "Bina iske retinol mat lo",
+        "vo": "सुबह sunscreen ज़रूरी।",
+        "query": "sunscreen spf 50",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "RETINOL"
+    },
+    "caption_body": "Retinol sirf raat ko, low % se shuru, aur subah sunscreen. Pregnant ho to doctor se poochho, patch test zaroor.",
+    "hashtags": [
+      "#retinol",
+      "#skincareindia",
+      "#ingredients",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 45,
+    "status": "queued",
+    "format": "list",
+    "kicker": "Hostel essentials",
+    "hook": {
+      "text": "Hostel/PG girls: 4 skincare basics",
+      "vo": "Hostel या PG में हो? चार basics!"
+    },
+    "cards": [
+      {
+        "title": "2-in-1 face wash",
+        "sub": "Kam jagah, kaam pura",
+        "vo": "एक, simple face wash.",
+        "query": "face wash for all skin types",
+        "foot": ""
+      },
+      {
+        "title": "Moisturiser + SPF",
+        "sub": "Ek bottle, do kaam",
+        "vo": "दो, moisturiser with SPF.",
+        "query": "moisturiser with spf",
+        "foot": ""
+      },
+      {
+        "title": "Lip balm",
+        "sub": "Har pocket mein",
+        "vo": "तीन, lip balm.",
+        "query": "lip balm",
+        "foot": ""
+      },
+      {
+        "title": "Toiletry organiser",
+        "sub": "Common bathroom ke liye",
+        "vo": "चार, toiletry bag.",
+        "query": "hanging toiletry bag",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "HOSTEL"
+    },
+    "caption_body": "Face wash, moisturiser with SPF, lip balm aur toiletry bag: hostel life ke 4 basics.",
+    "hashtags": [
+      "#hostellife",
+      "#collegegirl",
+      "#budgetskincare",
+      "#amazonfinds"
+    ]
+  },
+  {
+    "id": 46,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Nail haul",
+    "hook": {
+      "text": "Party nails at home: 4 budget picks",
+      "vo": "Party nails घर पर! चार picks."
+    },
+    "cards": [
+      {
+        "title": "Press-on nails",
+        "sub": "5 minute mein ready",
+        "vo": "एक, press-on nails.",
+        "query": "press on nails",
+        "foot": ""
+      },
+      {
+        "title": "Nail polish set",
+        "sub": "Mini shades",
+        "vo": "दो, mini nail polish set.",
+        "query": "nail polish set mini",
+        "foot": ""
+      },
+      {
+        "title": "Cuticle oil",
+        "sub": "Healthy nails",
+        "vo": "तीन, cuticle oil.",
+        "query": "cuticle oil",
+        "foot": ""
+      },
+      {
+        "title": "Nail file kit",
+        "sub": "Shape perfect",
+        "vo": "चार, nail file kit.",
+        "query": "nail file kit",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "NAILS",
+      "vo": "NAILS comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Press-ons, mini polish set, cuticle oil aur nail file: party nails ghar pe, budget mein.",
+    "hashtags": [
+      "#nailart",
+      "#partynails",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "vanity"
+  },
+  {
+    "id": 47,
+    "status": "queued",
+    "format": "tips",
+    "kicker": "Winter tips",
+    "hook": {
+      "text": "Winter mein ye 3 galtiyan mat karo",
+      "vo": "Winter में ये तीन गलतियाँ मत करो!"
+    },
+    "cards": [
+      {
+        "title": "Bahut garam paani",
+        "sub": "Skin aur dry hoti hai",
+        "vo": "बहुत गरम पानी से मत नहाओ।",
+        "query": "body lotion for winter",
+        "foot": ""
+      },
+      {
+        "title": "Sunscreen skip karna",
+        "sub": "UV sardi mein bhi",
+        "vo": "Sunscreen skip मत करो।",
+        "query": "sunscreen for winter",
+        "foot": ""
+      },
+      {
+        "title": "Lips chaatna",
+        "sub": "Aur fatte hain",
+        "vo": "Lips मत चाटो, balm लगाओ।",
+        "query": "lip balm for dry lips",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "MISTAKE"
+    },
+    "caption_body": "Garam paani, sunscreen skip aur lips chaatna: winter ki 3 common galtiyan.",
+    "hashtags": [
+      "#winterskincare",
+      "#skincaretips",
+      "#skincareindia",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 48,
+    "status": "queued",
+    "format": "trend",
+    "kicker": "Trend alert",
+    "hook": {
+      "text": "'Glass skin' budget mein: kya kaam aata hai?",
+      "vo": "Glass skin look budget में? समझो।"
+    },
+    "cards": [
+      {
+        "title": "Hydration layers",
+        "sub": "Toner + serum",
+        "vo": "Hydrating toner और serum की layers.",
+        "query": "hydrating toner",
+        "foot": ""
+      },
+      {
+        "title": "Gentle exfoliation",
+        "sub": "Hafte mein 1-2 baar",
+        "vo": "हफ्ते में एक-दो बार gentle exfoliation.",
+        "query": "gentle exfoliating toner",
+        "foot": ""
+      },
+      {
+        "title": "Dewy finish primer",
+        "sub": "Makeup se glow",
+        "vo": "Makeup में dewy primer.",
+        "query": "dewy primer",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "GLASS"
+    },
+    "caption_body": "Glass skin = hydration layers, gentle exfoliation aur dewy finish. Filter jaisa result expect mat karo.",
+    "hashtags": [
+      "#glassskin",
+      "#kbeauty",
+      "#skincaretrends",
+      "#budgetskincare"
+    ]
+  },
+  {
+    "id": 49,
+    "status": "queued",
+    "format": "haul",
+    "kicker": "Year-end haul",
+    "hook": {
+      "text": "Naye saal ki skincare: 4 budget basics",
+      "vo": "नए साल की skincare, चार basics!"
+    },
+    "cards": [
+      {
+        "title": "Gentle cleanser",
+        "sub": "Roz ka base",
+        "vo": "एक, gentle cleanser.",
+        "query": "gentle cleanser",
+        "foot": ""
+      },
+      {
+        "title": "Moisturiser",
+        "sub": "Har skin type ko",
+        "vo": "दो, moisturiser.",
+        "query": "moisturiser for all skin types",
+        "foot": ""
+      },
+      {
+        "title": "Sunscreen",
+        "sub": "Sabse zaroori",
+        "vo": "तीन, sunscreen.",
+        "query": "sunscreen spf 50 pa++++",
+        "foot": ""
+      },
+      {
+        "title": "Lip balm",
+        "sub": "Chhota par kaam ka",
+        "vo": "चार, lip balm.",
+        "query": "lip balm spf",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "NEWYEAR",
+      "vo": "NEWYEAR comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Cleanser, moisturiser, sunscreen aur lip balm: naye saal ka simple budget skincare start.",
+    "hashtags": [
+      "#newyearnewme",
+      "#skincareroutine",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ],
+    "set": "shelf"
   }
 ]
