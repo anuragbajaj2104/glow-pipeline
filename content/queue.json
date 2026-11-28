@@ -263,11 +263,11 @@
   {
     "id": 22, "status": "queued", "format": "scenes", "kicker": "",
     "scenes": ["anaya_2.jpg", "anaya_3.jpg", "anaya_1.jpg"],
-    "hook": {"text": "Dull skin? Ye serum trend mein hai", "vo": "Okay, एक चीज़ बतानी है! Dull skin के लिए सब Vitamin C serum की बात कर रहे हैं।"},
+    "hook": {"text": "Dull skin? Ye serum trend mein hai", "vo": "Dull skin? सब Vitamin C serum की बात कर रहे हैं!"},
     "cards": [
-      {"title": "Vitamin C serum", "sub": "Reviews: skin bright aur fresh dikhti hai", "vo": "मैं AI हूँ, खुद use नहीं करती, पर reviews में लोग कहते हैं ये skin को bright और fresh दिखाता है।", "query": "vitamin c serum"},
-      {"title": "Subah lagao", "sub": "2-3 drops, phir sunscreen zaroor", "vo": "सुबह दो-तीन drops, और ऊपर से sunscreen ज़रूर।", "query": "sunscreen spf 50", "foot": ""},
-      {"title": "Pehli baar?", "sub": "Pehle patch test karo", "vo": "पहली बार है? तो पहले patch test करो।", "query": "vitamin c serum under 500", "foot": ""}
+      {"title": "Vitamin C serum", "sub": "Reviews: skin bright aur fresh dikhti hai", "vo": "मैं AI हूँ, खुद use नहीं करती। पर reviews कहते हैं, skin bright और fresh दिखती है।", "query": "vitamin c serum", "foot": ""},
+      {"title": "Subah lagao", "sub": "2-3 drops, phir sunscreen zaroor", "vo": "सुबह दो-तीन drops, फिर sunscreen।", "query": "sunscreen spf 50", "foot": ""},
+      {"title": "Pehli baar?", "sub": "Pehle patch test karo", "vo": "पहली बार? पहले patch test।", "query": "vitamin c serum under 500", "foot": ""}
     ],
     "cta": {"keyword": "GLOW"},
     "caption_body": "Vitamin C serum dull skin ke liye sabse popular products mein se hai. Subah lagao, upar se sunscreen. Pehli baar ho to patch test zaroor.",

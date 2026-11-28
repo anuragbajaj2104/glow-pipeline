@@ -255,7 +255,7 @@ def header(img, pal, cfg):
         f = font(36, "Bold")
         w = d.textlength(handle, font=f)
         x = CENTER_X - w / 2
-        d.text((x, TOP_SAFE + 64), handle, font=f, fill=pal["ink"])
+        d.text((x, TOP_SAFE + 64), handle, font=f, fill=pal["ink"], stroke_width=5, stroke_fill=(255, 255, 255))
         heart(d, int(x - 24), TOP_SAFE + 90, 11, pal["accent"])
 
 
@@ -347,7 +347,7 @@ def slide_cta_scene(item, pal, cfg, path):
     header(img, pal, cfg)
     d = ImageDraw.Draw(img)
     ai_sticker(d, W - RIGHT_SAFE - 10, TOP_SAFE + 200, pal)
-    top = 860
+    top = 780
     d.rounded_rectangle((LEFT, top, W - RIGHT_SAFE, CAP_Y - 20), 44, fill=(255, 255, 255))
     y = draw_lines(d, ["Links chahiye? Comment karo"], font(48, "Bold"), top + 34, pal["ink"])
     y = pill(d, item["cta"]["keyword"].upper(), font(112), CENTER_X, y + 6, pal["accent"], (255, 255, 255), 56, 14)
