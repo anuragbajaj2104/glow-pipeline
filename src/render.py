@@ -1,10 +1,11 @@
 """Render one Reel (1080x1920 MP4) from a queue item.
 
-Each Reel is a sequence of slides (hook, product cards, CTA). Every slide has
-its own Hinglish voiceover from Edge TTS and a slow zoom. The ASCI disclosure
-label ("Ad - Affiliate - AI voiceover") is drawn on every slide.
+Look: pastel "girly" theme (hearts, sparkles, polaroid product cards, washi tape),
+product picture on every card, and word-by-word captions synced to the voiceover.
+The ASCI disclosure label ("Ad - Affiliate - AI voiceover") is on every frame.
 """
 import asyncio
+import math
 import pathlib
 import random
 import re
@@ -17,30 +18,37 @@ import edge_tts
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from common import ROOT, load_config
+from media import heart, product_image, sparkle
 
 W, H = 1080, 1920
 FPS = 30
-# Instagram puts buttons on the right and the caption at the bottom.
-LEFT, RIGHT_SAFE, TOP_SAFE, BOTTOM_SAFE = 80, 170, 110, 1480
+LEFT, RIGHT_SAFE, TOP_SAFE = 80, 170, 100   # Instagram buttons sit on the right
 TEXT_W = W - LEFT - RIGHT_SAFE
 CENTER_X = LEFT + TEXT_W // 2
+CAP_Y, CAP_H = 1290, 190                     # caption band, above Instagram's bottom overlay
 
 FONTS = ROOT / "assets" / "fonts"
 DISCLOSURE = "Ad  •  Affiliate  •  AI voiceover"
 
-# (gradient top, gradient bottom, ink, accent, accent-ink)
-PALETTES = [
-    ((255, 228, 236), (255, 196, 214), (74, 18, 44), (214, 51, 108), (255, 255, 255)),
-    ((255, 240, 225), (255, 212, 186), (74, 36, 16), (230, 110, 60), (255, 255, 255)),
-    ((236, 232, 255), (210, 200, 255), (40, 28, 90), (110, 80, 220), (255, 255, 255)),
-    ((226, 247, 240), (190, 233, 218), (18, 66, 54), (24, 140, 110), (255, 255, 255)),
-    ((255, 246, 214), (255, 228, 160), (80, 54, 8), (200, 140, 20), (255, 255, 255)),
-    ((250, 230, 250), (236, 200, 240), (70, 20, 80), (170, 60, 190), (255, 255, 255)),
+PALETTES = [  # soft pastel themes
+    dict(bg1=(255, 236, 244), bg2=(255, 204, 225), soft=(255, 244, 248), ink=(112, 28, 72),
+         accent=(255, 92, 150), accent2=(255, 190, 90), tape=(255, 170, 205)),
+    dict(bg1=(245, 238, 255), bg2=(222, 206, 255), soft=(250, 246, 255), ink=(72, 40, 128),
+         accent=(160, 108, 255), accent2=(255, 150, 200), tape=(205, 185, 255)),
+    dict(bg1=(255, 243, 235), bg2=(255, 212, 200), soft=(255, 249, 244), ink=(124, 48, 36),
+         accent=(255, 118, 104), accent2=(255, 196, 120), tape=(255, 190, 170)),
+    dict(bg1=(236, 251, 246), bg2=(255, 220, 236), soft=(246, 253, 250), ink=(48, 92, 84),
+         accent=(255, 104, 160), accent2=(120, 210, 190), tape=(170, 230, 214)),
 ]
 
 
-def font(weight, size):
-    return ImageFont.truetype(str(FONTS / f"Poppins-{weight}.ttf"), size)
+def font(size, weight="ExtraBold"):
+    f = ImageFont.truetype(str(FONTS / "Baloo2-Variable.ttf"), size)
+    try:
+        f.set_variation_by_name(weight)
+    except Exception:
+        pass
+    return f
 
 
 def ffmpeg_exe():
@@ -55,7 +63,7 @@ def ffmpeg_exe():
 def run(cmd):
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
-        raise RuntimeError(f"ffmpeg failed: {' '.join(map(str, cmd))}\n{proc.stderr[-2500:]}")
+        raise RuntimeError(f"ffmpeg failed: {' '.join(map(str, cmd))[:600]}\n{proc.stderr[-2500:]}")
     return proc
 
 
@@ -69,14 +77,14 @@ def media_duration(path):
     return int(h) * 3600 + int(mnt) * 60 + float(s)
 
 
-# Emoji can't be drawn with Poppins, so strip anything outside the Latin/punctuation ranges.
-_DRAWABLE = re.compile(r"[^\u0000-ɏ‐-›₹]")
+_EMOJI = re.compile(r"[\U0001F000-\U0001FAFF☀-➿️]")
 
 
 def clean(text):
-    return re.sub(r"\s+", " ", _DRAWABLE.sub("", text)).strip()
+    return re.sub(r"\s+", " ", _EMOJI.sub("", text or "")).strip()
 
 
+# --- drawing helpers -----------------------------------------------------------
 def wrap(draw, text, fnt, max_w):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -91,151 +99,286 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def fit(draw, text, weight, max_size, min_size, max_w, max_lines):
+def fit(draw, text, max_size, min_size, max_w, max_lines, weight="ExtraBold"):
     size = max_size
     while size >= min_size:
-        fnt = font(weight, size)
+        fnt = font(size, weight)
         lines = wrap(draw, text, fnt, max_w)
         if len(lines) <= max_lines and all(draw.textlength(l, font=fnt) <= max_w for l in lines):
             return fnt, lines
         size -= 4
-    fnt = font(weight, min_size)
+    fnt = font(min_size, weight)
     return fnt, wrap(draw, text, fnt, max_w)[:max_lines]
 
 
-def draw_lines(draw, lines, fnt, y, fill, line_gap=1.12):
-    asc, desc = fnt.getmetrics()
-    step = int((asc + desc) * line_gap)
+def line_h(fnt, k=1.0):
+    a, d = fnt.getmetrics()
+    return int((a + d) * k)
+
+
+def draw_lines(draw, lines, fnt, y, fill, k=0.95, cx=CENTER_X, stroke=0, stroke_fill=None):
     for line in lines:
         w = draw.textlength(line, font=fnt)
-        draw.text((CENTER_X - w / 2, y), line, font=fnt, fill=fill)
-        y += step
+        draw.text((cx - w / 2, y), line, font=fnt, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
+        y += line_h(fnt, k)
     return y
 
 
-def pill(draw, text, fnt, cx, y, bg, fg, pad_x=34, pad_y=16):
+def pill(draw, text, fnt, cx, y, bg, fg, pad_x=34, pad_y=10):
     w = draw.textlength(text, font=fnt)
-    asc, desc = fnt.getmetrics()
-    h = asc + desc
+    h = line_h(fnt, 0.82)
     box = (cx - w / 2 - pad_x, y, cx + w / 2 + pad_x, y + h + 2 * pad_y)
     draw.rounded_rectangle(box, radius=(h + 2 * pad_y) // 2, fill=bg)
-    draw.text((cx - w / 2, y + pad_y), text, font=fnt, fill=fg)
+    draw.text((cx - w / 2, y + pad_y - line_h(fnt, 0.08)), text, font=fnt, fill=fg)
     return box[3]
 
 
+def bow(d, cx, cy, s, fill, knot):
+    d.polygon([(cx, cy), (cx - 2.2 * s, cy - 1.2 * s), (cx - 2.2 * s, cy + 1.2 * s)], fill=fill)
+    d.polygon([(cx, cy), (cx + 2.2 * s, cy - 1.2 * s), (cx + 2.2 * s, cy + 1.2 * s)], fill=fill)
+    d.polygon([(cx - 0.4 * s, cy), (cx - 1.3 * s, cy + 2.4 * s), (cx - 0.5 * s, cy + 2.2 * s)], fill=fill)
+    d.polygon([(cx + 0.4 * s, cy), (cx + 1.3 * s, cy + 2.4 * s), (cx + 0.5 * s, cy + 2.2 * s)], fill=fill)
+    d.ellipse((cx - 0.55 * s, cy - 0.55 * s, cx + 0.55 * s, cy + 0.55 * s), fill=knot)
+
+
 def background(pal, seed):
-    top, bottom = pal[0], pal[1]
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     for y in range(H):
         t = y / (H - 1)
-        d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
-    # Soft decorative blobs.
+        d.line([(0, y), (W, y)], fill=tuple(int(pal["bg1"][i] + (pal["bg2"][i] - pal["bg1"][i]) * t) for i in range(3)))
+    # polka dots
+    dots = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dots)
+    for yy in range(0, H, 90):
+        for xx in range((yy // 90) % 2 * 45, W, 90):
+            dd.ellipse((xx - 5, yy - 5, xx + 5, yy + 5), fill=(255, 255, 255, 110))
+    img.paste(dots, (0, 0), dots)
+    # soft glow blobs + scattered hearts and sparkles
     rnd = random.Random(seed)
-    blobs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(blobs)
-    for _ in range(5):
-        r = rnd.randint(160, 380)
-        x, y = rnd.randint(-100, W + 100), rnd.randint(-100, H + 100)
-        bd.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(50, 110)))
-    blobs = blobs.filter(ImageFilter.GaussianBlur(60))
-    img.paste(blobs, (0, 0), blobs)
+    deco = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(deco)
+    for _ in range(4):
+        r = rnd.randint(180, 360)
+        x, y = rnd.randint(-80, W + 80), rnd.randint(-80, H + 80)
+        gd.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(60, 110)))
+    deco = deco.filter(ImageFilter.GaussianBlur(70))
+    img.paste(deco, (0, 0), deco)
+    d = ImageDraw.Draw(img, "RGBA")
+    for _ in range(9):
+        x, y = rnd.choice([rnd.randint(20, 120), rnd.randint(W - 200, W - 60)]), rnd.randint(260, 1250)
+        if rnd.random() < 0.5:
+            heart(d, x, y, rnd.randint(14, 26), pal["accent"] + (150,))
+        else:
+            sparkle(d, x, y, rnd.randint(16, 30), (255, 255, 255, 230))
     return img
 
 
-def card_panel(img, box):
-    """White rounded panel with a soft shadow."""
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((box[0], box[1] + 14, box[2], box[3] + 14), 48, fill=(0, 0, 0, 45))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
-    img.paste(shadow, (0, 0), shadow)
-    ImageDraw.Draw(img).rounded_rectangle(box, 48, fill=(255, 255, 255))
-
-
-def header(draw, pal, cfg):
-    small = font("SemiBold", 32)
-    pill(draw, DISCLOSURE, small, CENTER_X, TOP_SAFE, (255, 255, 255), pal[2], pad_x=28, pad_y=12)
+def header(img, pal, cfg):
+    d = ImageDraw.Draw(img)
+    pill(d, DISCLOSURE, font(32, "SemiBold"), CENTER_X, TOP_SAFE, (255, 255, 255), pal["ink"], 26, 6)
     handle = cfg.get("handle", "")
     if handle:
-        f = font("Medium", 34)
-        w = draw.textlength(handle, font=f)
-        draw.text((CENTER_X - w / 2, TOP_SAFE + 86), handle, font=f, fill=pal[2])
+        f = font(36, "Bold")
+        w = d.textlength(handle, font=f)
+        x = CENTER_X - w / 2
+        d.text((x, TOP_SAFE + 64), handle, font=f, fill=pal["ink"])
+        heart(d, int(x - 24), TOP_SAFE + 90, 11, pal["accent"])
 
 
+def shadowed_paste(img, layer, x, y, blur=18, offset=14, alpha=60):
+    sh = Image.new("RGBA", (layer.width + 80, layer.height + 80), (0, 0, 0, 0))
+    mask = layer.split()[-1] if layer.mode == "RGBA" else Image.new("L", layer.size, 255)
+    sh.paste((0, 0, 0, alpha), (40, 40), mask)
+    sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    img.paste(sh, (x - 40, y - 40 + offset), sh)
+    img.paste(layer, (x, y), layer if layer.mode == "RGBA" else None)
+
+
+def polaroid(photo, title, pal, angle, badge=None):
+    """White polaroid frame with photo, title, washi tape and an optional number heart."""
+    pw, ph = photo.size
+    tw = pw + 60
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    tf, tl = fit(probe, title, 76, 46, pw - 20, 2) if title else (None, [])
+    th = pw + 60 + (len(tl) * line_h(tf, 0.92) + 40 if tl else 40)
+    card = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((0, 0, tw - 1, th - 1), 26, fill=(255, 255, 255, 255))
+    mask = Image.new("L", photo.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), 18, fill=255)
+    card.paste(photo, (30, 30), mask)
+    if tl:
+        draw_lines(cd, tl, tf, 30 + ph + 22, pal["ink"], 0.92, cx=tw // 2)
+    if badge is not None:
+        heart(cd, 78, 92, 46, pal["accent"])
+        bf = font(52)
+        bw = cd.textlength(str(badge), font=bf)
+        cd.text((78 - bw / 2, 52), str(badge), font=bf, fill=(255, 255, 255))
+    # washi tape
+    tape = Image.new("RGBA", (220, 64), pal["tape"] + (200,))
+    td = ImageDraw.Draw(tape)
+    for i in range(0, 220, 28):
+        td.line([(i, 0), (i + 20, 64)], fill=(255, 255, 255, 90), width=8)
+    tape = tape.rotate(-6, expand=True, resample=Image.BICUBIC)
+    card.paste(tape, (tw // 2 - tape.width // 2, -18), tape)
+    return card.rotate(angle, expand=True, resample=Image.BICUBIC)
+
+
+# --- slides --------------------------------------------------------------------
 def slide_hook(item, pal, cfg):
     img = background(pal, item["id"])
+    header(img, pal, cfg)
     d = ImageDraw.Draw(img)
-    header(d, pal, cfg)
+    y = 300
     kicker = clean(item.get("kicker", ""))
-    y = 520
     if kicker:
-        y = pill(d, kicker.upper(), font("Bold", 40), CENTER_X, y, pal[3], pal[4]) + 50
-    fnt, lines = fit(d, clean(item["hook"]["text"]), "Bold", 118, 64, TEXT_W, 5)
-    draw_lines(d, lines, fnt, y, pal[2], 1.08)
+        bow(d, CENTER_X, y + 6, 22, pal["accent"], pal["accent2"])
+        y = pill(d, kicker.upper(), font(46), CENTER_X, y + 50, pal["accent"], (255, 255, 255)) + 30
+    fnt, lines = fit(d, clean(item["hook"]["text"]), 116, 70, TEXT_W, 4)
+    y = draw_lines(d, lines, fnt, y, pal["ink"], 0.92, stroke=8, stroke_fill=(255, 255, 255)) + 10
+    # product teaser: small fan of the first two products
+    cards = item.get("cards", [])[:2]
+    room = CAP_Y - 20 - y
+    if cards and room > 300:
+        size = min(320, room - 130)  # polaroid frame + tilt add ~120 px
+        for i, c in enumerate(cards):
+            ph = product_image(c, size, size, pal, item["id"] * 7 + i)
+            pol = polaroid(ph, "", pal, angle=(8 if i == 0 else -7))
+            x = CENTER_X - pol.width // 2 + (-150 if i == 0 else 150) * (1 if len(cards) > 1 else 0)
+            shadowed_paste(img, pol, int(x), int(y + (20 if i else 0)))
     return img
 
 
-def slide_card(item, idx, total, pal, cfg):
+def slide_card(item, idx, pal, cfg):
     card = item["cards"][idx]
     img = background(pal, item["id"] * 31 + idx)
+    header(img, pal, cfg)
+    size = 600
+    photo = product_image(card, size, size - 60, pal, item["id"] * 13 + idx)
+    pol = polaroid(photo, clean(card["title"]), pal, angle=(-3 if idx % 2 else 3), badge=idx + 1)
+    x = CENTER_X - pol.width // 2
+    shadowed_paste(img, pol, x, 230)
     d = ImageDraw.Draw(img)
-    header(d, pal, cfg)
-    inner = TEXT_W - 80
-    fnt, lines = fit(d, clean(card["title"]), "Bold", 96, 56, inner, 3)
-    f2, l2 = fit(d, clean(card.get("sub", "")), "Medium", 54, 40, inner, 3) if card.get("sub") else (None, [])
-    f3 = font("SemiBold", 40)
-    lh = lambda f, k: int(sum(f.getmetrics()) * k)  # noqa: E731
-    # Measure, then centre the card around y=900 (well above the caption area).
-    content_h = 90 + 50 + len(lines) * lh(fnt, 1.05) + 40 + (len(l2) * lh(f2, 1.15) + 50 if l2 else 0) + lh(f3, 1)
-    top = max(330, 900 - (content_h + 140) // 2)
-    box = (LEFT - 10, top, W - RIGHT_SAFE + 10, top + content_h + 140)
-    card_panel(img, box)
-    d = ImageDraw.Draw(img)
-    y = pill(d, f"{idx + 1} / {total}", font("Bold", 40), CENTER_X, top + 70, pal[3], pal[4]) + 50
-    y = draw_lines(d, lines, fnt, y, pal[2], 1.05) + 40
-    if l2:
-        y = draw_lines(d, l2, f2, y, (90, 90, 90), 1.15) + 50
-    foot = clean(card.get("foot", "Check today's price"))  # "foot": "" hides it
-    if foot:
-        draw_lines(d, [foot], f3, y, pal[3])
+    y = 230 + pol.height + 10
+    if card.get("sub"):
+        sf, sl = fit(d, clean(card["sub"]), 44, 34, TEXT_W - 60, 2, "SemiBold")
+        bh = len(sl) * line_h(sf, 0.9) + 26
+        if y + bh < CAP_Y - 10:
+            d.rounded_rectangle((LEFT, y, W - RIGHT_SAFE, y + bh), 30, fill=(255, 255, 255))
+            draw_lines(d, sl, sf, y + 8, pal["ink"], 0.9)
+            y += bh + 10
+    foot = clean(card.get("foot", "Check today's price"))
+    if foot and y + 50 < CAP_Y:
+        draw_lines(d, [foot], font(38, "Bold"), y, pal["accent"])
     return img
 
 
 def slide_cta(item, pal, cfg):
     img = background(pal, item["id"] * 97)
+    header(img, pal, cfg)
     d = ImageDraw.Draw(img)
-    header(d, pal, cfg)
     custom = item["cta"].get("lines")
-    if custom:  # e.g. the intro Reel: [["Follow karo", 72], ...]
-        y = 600
+    y = 300
+    cards = item.get("cards", [])[:3]
+    if cards and not custom:  # row of mini polaroids
+        n, size = len(cards), 230
+        for i, c in enumerate(cards):
+            pol = polaroid(product_image(c, size, size, pal, item["id"] * 13 + i), "", pal, angle=(-6, 4, -3)[i])
+            x = CENTER_X + int((i - (n - 1) / 2) * 250) - pol.width // 2
+            shadowed_paste(img, pol, x, y + (30 if i == 1 else 0))
+        y += 380
+    d = ImageDraw.Draw(img)
+    if custom:
+        y = 520
         for i, (text, size) in enumerate(custom):
             if i == 1:
-                y = pill(d, clean(text), font("Bold", size), CENTER_X, y, pal[3], pal[4], 50, 22) + 50
+                y = pill(d, clean(text), font(size), CENTER_X, y, pal["accent"], (255, 255, 255), 50, 14) + 40
             else:
-                y = draw_lines(d, [clean(text)], font("SemiBold", size), y, pal[2]) + 30
+                y = draw_lines(d, [clean(text)], font(size, "Bold"), y, pal["ink"]) + 20
         return img
-    f = font("SemiBold", 64)
-    y = draw_lines(d, ["Links chahiye?"], f, 560, pal[2]) + 40
-    y = draw_lines(d, ["Comment karo"], font("Medium", 56), y, pal[2]) + 30
-    kw = item["cta"]["keyword"].upper()
-    y = pill(d, kw, font("Bold", 120), CENTER_X, y, pal[3], pal[4], pad_x=60, pad_y=24) + 50
-    y = draw_lines(d, ["DM mein bhej dungi"], font("Medium", 54), y, pal[2]) + 70
-    draw_lines(d, [f"ya bio mein #{item['id']}"], font("SemiBold", 52), y, pal[3])
+    y = draw_lines(d, ["Links chahiye?"], font(70), y, pal["ink"], stroke=6, stroke_fill=(255, 255, 255))
+    y = draw_lines(d, ["Comment karo"], font(54, "Bold"), y, pal["ink"]) + 10
+    y = pill(d, item["cta"]["keyword"].upper(), font(124), CENTER_X, y, pal["accent"], (255, 255, 255), 60, 16) + 30
+    f = font(52, "Bold")
+    t = "DM mein bhej dungi"
+    w = d.textlength(t, font=f)
+    d.text((CENTER_X - w / 2, y), t, font=f, fill=pal["ink"])
+    heart(d, int(CENTER_X + w / 2 + 34), y + 36, 18, pal["accent"])
+    y += line_h(f) + 10
+    draw_lines(d, [f"ya bio mein #{item['id']}"], font(48, "Bold"), y, pal["accent"])
     return img
 
 
+# --- captions ------------------------------------------------------------------
+def caption_chunks(words, max_words=3, max_chars=18):
+    chunks, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= max_words or len(" ".join(x["text"] for x in cur + [w])) > max_chars):
+            chunks.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def caption_png(chunk, active, pal, path):
+    img = Image.new("RGBA", (W, CAP_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    texts = [w["text"] for w in chunk]
+    size = 78
+    while size > 44:
+        f = font(size)
+        space = d.textlength(" ", font=f)
+        total = sum(d.textlength(t, font=f) for t in texts) + space * (len(texts) - 1)
+        if total <= TEXT_W - 40:
+            break
+        size -= 4
+    x = CENTER_X - total / 2
+    y = (CAP_H - line_h(f)) / 2
+    d.rounded_rectangle((x - 30, y - 6, x + total + 30, y + line_h(f) + 2), 40, fill=(255, 255, 255, 235))
+    for i, t in enumerate(texts):
+        color = pal["accent"] if i == active else pal["ink"]
+        d.text((x, y), t, font=f, fill=color)
+        x += d.textlength(t, font=f) + space
+    img.save(path)
+
+
+def caption_events(words, total, pal, tmp, prefix):
+    """-> list of (png path, start, end)."""
+    events = []
+    chunks = caption_chunks(words)
+    for ci, chunk in enumerate(chunks):
+        chunk_end = chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else total
+        for wi, w in enumerate(chunk):
+            start = w["start"] if (ci or wi) else 0.0
+            end = chunk[wi + 1]["start"] if wi + 1 < len(chunk) else chunk_end
+            p = tmp / f"{prefix}_c{ci}_{wi}.png"
+            caption_png(chunk, wi, pal, p)
+            events.append((p, start, max(end, start + 0.05)))
+    return events
+
+
 async def tts(text, out, voice, rate):
-    await edge_tts.Communicate(text, voice, rate=rate).save(str(out))
+    words = []
+    with open(out, "wb") as fh:
+        async for ch in edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary").stream():
+            if ch["type"] == "audio":
+                fh.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                t = ch["text"].strip(" ।.,!?")
+                if t:
+                    words.append({"text": t, "start": ch["offset"] / 1e7, "end": (ch["offset"] + ch["duration"]) / 1e7})
+    return words
 
 
 def build_segments(item):
-    """(slide-maker, voiceover text) pairs in play order."""
     segs = [("hook", item["hook"]["vo"])]
     for i, c in enumerate(item["cards"]):
         segs.append((("card", i), c["vo"]))
     kw = item["cta"]["keyword"]
-    segs.append(("cta", item["cta"].get("vo") or
-                 f"Comment करो {kw}, link DM में भेज दूँगी।"))
+    segs.append(("cta", item["cta"].get("vo") or f"Comment करो {kw}, link DM में भेज दूँगी।"))
     return segs
 
 
@@ -243,7 +386,7 @@ def render(item, out_path, cfg=None):
     cfg = cfg or load_config()
     pal = PALETTES[item["id"] % len(PALETTES)]
     ff = ffmpeg_exe()
-    voice, rate = cfg.get("voice", "hi-IN-SwaraNeural"), cfg.get("voice_rate", "+8%")
+    voice, rate = cfg.get("voice", "hi-IN-SwaraNeural"), cfg.get("voice_rate", "+22%")
     out_path = pathlib.Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -255,26 +398,34 @@ def render(item, out_path, cfg=None):
             elif kind == "cta":
                 img = slide_cta(item, pal, cfg)
             else:
-                img = slide_card(item, kind[1], len(item["cards"]), pal, cfg)
+                img = slide_card(item, kind[1], pal, cfg)
             png, mp3, mp4 = tmp / f"s{n}.png", tmp / f"s{n}.mp3", tmp / f"s{n}.mp4"
             img.save(png)
-            asyncio.run(tts(vo, mp3, voice, rate))
-            # Give viewers at least ~2.4 s to read each slide, however short the voice line.
+            words = asyncio.run(tts(vo, mp3, voice, rate))
             dur = max(media_duration(mp3) + 0.35, 2.4)
             frames = int(dur * FPS) + 1
             zoom = "min(zoom+0.0004,1.04)" if n % 2 == 0 else "if(eq(on,0),1.04,max(zoom-0.0004,1))"
-            run([ff, "-y", "-i", str(png), "-i", str(mp3), "-filter_complex",
-                 f"[0:v]scale=2160:3840,zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-                 f":d={frames}:s={W}x{H}:fps={FPS},format=yuv420p[v];[1:a]apad,aresample=44100[a]",
-                 "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
-                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
+            caps = caption_events(words, dur, pal, tmp, f"s{n}")
+            inputs, chain = ["-i", str(png), "-i", str(mp3)], []
+            last = "base"
+            chain.append(f"[0:v]scale=2160:3840,zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                         f":d={frames}:s={W}x{H}:fps={FPS}[base]")
+            for k, (cp, a, b) in enumerate(caps):
+                inputs += ["-i", str(cp)]
+                chain.append(f"[{last}][{k + 2}:v]overlay=0:{CAP_Y}:enable='between(t,{a:.3f},{b:.3f})'[v{k}]")
+                last = f"v{k}"
+            chain.append(f"[{last}]format=yuv420p[v]")
+            chain.append("[1:a]apad,aresample=44100[a]")
+            run([ff, "-y", *inputs, "-filter_complex", ";".join(chain), "-map", "[v]", "-map", "[a]",
+                 "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
                  "-c:a", "aac", "-b:a", "128k", "-ac", "2", str(mp4)])
             seg_files.append(mp4)
         lst = tmp / "list.txt"
         lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in seg_files), encoding="utf-8")
         joined = tmp / "joined.mp4"
         run([ff, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
-        music = sorted((ROOT / "assets" / "music").glob("*.mp3")) if (ROOT / "assets" / "music").exists() else []
+        music_dir = ROOT / "assets" / "music"
+        music = sorted(music_dir.glob("*.mp3")) if music_dir.exists() else []
         if music:
             track = music[item["id"] % len(music)]
             run([ff, "-y", "-i", str(joined), "-stream_loop", "-1", "-i", str(track), "-filter_complex",
@@ -287,11 +438,18 @@ def render(item, out_path, cfg=None):
 
 
 if __name__ == "__main__":
+    import json
+
     from common import load_queue
 
-    ids = [int(a) for a in sys.argv[1:]] or [1]
+    args = sys.argv[1:] or ["1"]
     queue = load_queue()
-    for i in ids:
-        item = next(x for x in queue if x["id"] == i)
-        p = render(item, ROOT / "out" / f"reel_{i:03d}.mp4")
+    for a in args:
+        if a == "intro":
+            item = json.loads((ROOT / "content" / "intro.json").read_text(encoding="utf-8"))
+            name = "intro"
+        else:
+            item = next(x for x in queue if x["id"] == int(a))
+            name = f"reel_{int(a):03d}"
+        p = render(item, ROOT / "out" / f"{name}.mp4")
         print(f"rendered {p} ({media_duration(p):.1f}s)")

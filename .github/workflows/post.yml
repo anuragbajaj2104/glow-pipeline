@@ -37,11 +37,14 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # libraqm = correct Hindi (Devanagari) letter shaping in captions
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0
       - run: pip install -r requirements.txt
+      - run: python -c "from PIL import features; print('raqm:', features.check('raqm'))"
       - name: Render and publish
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           TRIAL: ${{ inputs.trial && '1' || '0' }}
           REEL_ID: ${{ inputs.reel_id }}
