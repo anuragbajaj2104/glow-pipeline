@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "status": "queued",
+    "status": "posted",
     "format": "list",
     "kicker": "Winter special",
     "hook": {
@@ -43,7 +43,10 @@
       "#budgetskincare",
       "#skincareindia",
       "#amazonfinds"
-    ]
+    ],
+    "media_id": "18113891210186260",
+    "permalink": "https://www.instagram.com/reel/DgRmPVEKC5R/",
+    "posted_at": "2026-11-28T06:21:06+00:00"
   },
   {
     "id": 2,
