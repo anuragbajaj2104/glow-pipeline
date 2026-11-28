@@ -28,7 +28,37 @@ CENTER_X = LEFT + TEXT_W // 2
 CAP_Y, CAP_H = 1290, 190                     # caption band, above Instagram's bottom overlay
 
 FONTS = ROOT / "assets" / "fonts"
+ANAYA_DIR = ROOT / "assets" / "anaya"   # AI-generated pictures of the Anaya persona (optional)
 DISCLOSURE = "Ad  •  Affiliate  •  AI voiceover"
+DISCLOSURE_ANAYA = "Ad  •  Affiliate  •  AI-generated"
+
+
+def anaya_photos():
+    if not ANAYA_DIR.exists():
+        return []
+    return sorted(p for p in ANAYA_DIR.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+
+
+def anaya_photo(item_id, size):
+    """Square, face-centred crop of one Anaya picture (rotates through the set by Reel id)."""
+    photos = anaya_photos()
+    if not photos:
+        return None
+    im = Image.open(photos[item_id % len(photos)]).convert("RGB")
+    w, h = im.size
+    side = min(w, h)
+    top = int(min(h - side, h * 0.04))  # portraits: keep the face, drop the bottom
+    im = im.crop(((w - side) // 2, top, (w - side) // 2 + side, top + side))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def ai_sticker(d, x, y, pal):
+    """Round 'AI' sticker so the persona is clearly labelled in the picture itself."""
+    r = 58
+    d.ellipse((x - r, y - r, x + r, y + r), fill=pal["accent"], outline=(255, 255, 255), width=7)
+    f = font(56)
+    w = d.textlength("AI", font=f)
+    d.text((x - w / 2, y - line_h(f, 0.5)), "AI", font=f, fill=(255, 255, 255))
 
 PALETTES = [  # soft pastel themes
     dict(bg1=(255, 236, 244), bg2=(255, 204, 225), soft=(255, 244, 248), ink=(112, 28, 72),
@@ -176,7 +206,8 @@ def background(pal, seed):
 
 def header(img, pal, cfg):
     d = ImageDraw.Draw(img)
-    pill(d, DISCLOSURE, font(32, "SemiBold"), CENTER_X, TOP_SAFE, (255, 255, 255), pal["ink"], 26, 6)
+    label = DISCLOSURE_ANAYA if anaya_photos() else DISCLOSURE
+    pill(d, label, font(32, "SemiBold"), CENTER_X, TOP_SAFE, (255, 255, 255), pal["ink"], 26, 6)
     handle = cfg.get("handle", "")
     if handle:
         f = font(36, "Bold")
@@ -226,7 +257,40 @@ def polaroid(photo, title, pal, angle, badge=None):
 
 
 # --- slides --------------------------------------------------------------------
+def slide_hook_anaya(item, pal, cfg, face):
+    """Hook slide with Anaya: her polaroid (with AI sticker) + first product, hook text below."""
+    img = background(pal, item["id"])
+    header(img, pal, cfg)
+    d = ImageDraw.Draw(img)
+    y = 250
+    kicker = clean(item.get("kicker", ""))
+    if kicker:
+        y = pill(d, kicker.upper(), font(42), CENTER_X, y, pal["accent"], (255, 255, 255)) + 20
+    pol = polaroid(face, "Anaya", pal, angle=-4)
+    ax, ay = LEFT - 20, y
+    cards = item.get("cards", [])
+    if cards:
+        ph = product_image(cards[0], 300, 300, pal, item["id"] * 7)
+        prod = polaroid(ph, "", pal, angle=7)
+        shadowed_paste(img, prod, W - RIGHT_SAFE - prod.width + 90, ay + 150)
+        shadowed_paste(img, pol, ax, ay)
+    else:
+        shadowed_paste(img, pol, CENTER_X - pol.width // 2, ay)
+        ax = CENTER_X - pol.width // 2
+    d = ImageDraw.Draw(img)
+    ai_sticker(d, ax + pol.width - 70, ay + 70, pal)
+    y = ay + pol.height + 10
+    fnt, lines = fit(d, clean(item["hook"]["text"]), 92, 58, TEXT_W, 3)
+    while y + len(lines) * line_h(fnt, 0.92) > CAP_Y - 10 and fnt.size > 58:
+        fnt, lines = fit(d, clean(item["hook"]["text"]), fnt.size - 6, 58, TEXT_W, 3)
+    draw_lines(d, lines, fnt, y, pal["ink"], 0.92, stroke=8, stroke_fill=(255, 255, 255))
+    return img
+
+
 def slide_hook(item, pal, cfg):
+    face = anaya_photo(item["id"], 440)
+    if face is not None:
+        return slide_hook_anaya(item, pal, cfg, face)
     img = background(pal, item["id"])
     header(img, pal, cfg)
     d = ImageDraw.Draw(img)
