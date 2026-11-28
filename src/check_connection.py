@@ -23,7 +23,7 @@ print("me:", get("me", fields="id,name"))
 perms = get("me/permissions")
 print("granted:", sorted(p["permission"] for p in perms.get("data", []) if p.get("status") == "granted"),
       perms.get("error", ""))
-pages = get("me/accounts", fields="id,name,instagram_business_account{id,username}")
+pages = get("me/accounts", fields="id,name,instagram_business_account{id,username,name,biography,website,followers_count,media_count,profile_picture_url}")
 print("pages:", pages)
 for p in pages.get("data", []):
     ig = p.get("instagram_business_account")
