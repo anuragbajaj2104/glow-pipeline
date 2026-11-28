@@ -52,6 +52,48 @@ def anaya_photo(item_id, size):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def scene_paths(item):
+    """Anaya pictures for 'scenes' Reels (file names inside assets/anaya/)."""
+    return [ANAYA_DIR / s for s in item.get("scenes", []) if (ANAYA_DIR / s).exists()]
+
+
+def _cover(im, w, h):
+    k = max(w / im.width, h / im.height)
+    im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def scene_bg(path, blur=0, veil=0):
+    """Anaya picture filling the 1080x1920 frame; optional blur and white veil (for card slides).
+    Portrait-ish pictures (e.g. 4:5) are shown full width at the top over a blurred copy of themselves."""
+    im = Image.open(path).convert("RGB")
+    im = im.crop((0, 0, im.width, int(im.height * 0.94)))  # drop the free generator's bottom watermark
+    if im.height / im.width < (H / W) * 0.9:
+        base = _cover(im, W, H).filter(ImageFilter.GaussianBlur(40))
+        fg = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        mask = Image.new("L", fg.size, 255)
+        md = ImageDraw.Draw(mask)
+        edge = 220
+        for i in range(edge):
+            md.line([(0, fg.height - edge + i), (W, fg.height - edge + i)], fill=int(255 * (1 - i / edge)))
+        base.paste(fg, (0, 0), mask)
+        im = base
+    else:
+        im = _cover(im, W, H)
+    if blur:
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+    if veil:
+        im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), veil)
+    # soft dark fade at the bottom so the text stays readable over the photo
+    fade = Image.new("L", (1, H), 0)
+    for yy in range(H):
+        t = max(0.0, (yy - H * 0.45) / (H * 0.55))
+        fade.putpixel((0, yy), int(150 * t ** 1.4))
+    im.paste((40, 12, 32), (0, 0), fade.resize((W, H)))
+    return im
+
+
 def ai_sticker(d, x, y, pal):
     """Round 'AI' sticker so the persona is clearly labelled in the picture itself."""
     r = 58
@@ -287,7 +329,37 @@ def slide_hook_anaya(item, pal, cfg, face):
     return img
 
 
+def slide_scene(item, pal, cfg, path, text=None):
+    """Full-screen Anaya picture, AI sticker, big text in the lower third."""
+    img = scene_bg(path)
+    header(img, pal, cfg)
+    d = ImageDraw.Draw(img)
+    ai_sticker(d, W - RIGHT_SAFE - 10, TOP_SAFE + 200, pal)
+    if text:
+        fnt, lines = fit(d, clean(text), 92, 58, TEXT_W, 3)
+        y = CAP_Y - 30 - len(lines) * line_h(fnt, 0.92)
+        draw_lines(d, lines, fnt, y, (255, 255, 255), 0.92, stroke=9, stroke_fill=pal["ink"])
+    return img
+
+
+def slide_cta_scene(item, pal, cfg, path):
+    img = scene_bg(path)
+    header(img, pal, cfg)
+    d = ImageDraw.Draw(img)
+    ai_sticker(d, W - RIGHT_SAFE - 10, TOP_SAFE + 200, pal)
+    top = 860
+    d.rounded_rectangle((LEFT, top, W - RIGHT_SAFE, CAP_Y - 20), 44, fill=(255, 255, 255))
+    y = draw_lines(d, ["Links chahiye? Comment karo"], font(48, "Bold"), top + 34, pal["ink"])
+    y = pill(d, item["cta"]["keyword"].upper(), font(112), CENTER_X, y + 6, pal["accent"], (255, 255, 255), 56, 14)
+    y = draw_lines(d, ["DM mein bhej dungi"], font(50, "Bold"), y + 22, pal["ink"])
+    draw_lines(d, [f"ya bio mein #{item['id']}"], font(44, "Bold"), y, pal["accent"])
+    return img
+
+
 def slide_hook(item, pal, cfg):
+    scenes = scene_paths(item)
+    if scenes:
+        return slide_scene(item, pal, cfg, scenes[0], item["hook"]["text"])
     face = anaya_photo(item["id"], 440)
     if face is not None:
         return slide_hook_anaya(item, pal, cfg, face)
@@ -316,7 +388,11 @@ def slide_hook(item, pal, cfg):
 
 def slide_card(item, idx, pal, cfg):
     card = item["cards"][idx]
-    img = background(pal, item["id"] * 31 + idx)
+    scenes = scene_paths(item)
+    if scenes:  # blurred Anaya picture behind the product card
+        img = scene_bg(scenes[(idx + 1) % len(scenes)], blur=22, veil=0.45)
+    else:
+        img = background(pal, item["id"] * 31 + idx)
     header(img, pal, cfg)
     size = 600
     photo = product_image(card, size, size - 60, pal, item["id"] * 13 + idx)
@@ -339,6 +415,9 @@ def slide_card(item, idx, pal, cfg):
 
 
 def slide_cta(item, pal, cfg):
+    scenes = scene_paths(item)
+    if scenes and not item["cta"].get("lines"):
+        return slide_cta_scene(item, pal, cfg, scenes[-1])
     img = background(pal, item["id"] * 97)
     header(img, pal, cfg)
     d = ImageDraw.Draw(img)

@@ -54,7 +54,8 @@ def caption(item, cfg):
         f"{item['hook']['text']}\n\n"
         f"{item.get('caption_body', '').strip()}\n\n"
         f"Link: #{item['id']} in bio, ya comment {kw} karo, DM mein bhej dungi.\n\n"
-        f"I earn a small commission at no extra cost to you. Voiceover: AI.\n"
+        f"I earn a small commission at no extra cost to you. "
+        f"{'Anaya is an AI-generated persona; she does not use the products.' if item.get('scenes') else 'Voiceover: AI.'}\n"
         f"{AMAZON_DISCLOSURE}\n\n"
         f"{tags}"
     ).strip()
