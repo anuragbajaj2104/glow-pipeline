@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pipeline
+  group: dm
   cancel-in-progress: false
 
 jobs:
