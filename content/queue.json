@@ -130,6 +130,59 @@
     ]
   },
   {
+    "id": 23,
+    "status": "queued",
+    "format": "haul",
+    "set": "vanity",
+    "kicker": "Shaadi season haul",
+    "hook": {
+      "text": "Shaadi season: 4 budget makeup picks",
+      "vo": "Shaadi season haul! चार budget picks।"
+    },
+    "cards": [
+      {
+        "title": "Smudge-proof kajal",
+        "sub": "Lambe function ke liye",
+        "vo": "एक, smudge-proof kajal.",
+        "query": "smudge proof kajal",
+        "foot": ""
+      },
+      {
+        "title": "Long-wear lip tint",
+        "sub": "Khana khao, rang tike",
+        "vo": "दो, long-wear lip tint.",
+        "query": "long lasting lip tint",
+        "foot": ""
+      },
+      {
+        "title": "Makeup setting spray",
+        "sub": "Makeup ko jagah pe rakhe",
+        "vo": "तीन, setting spray.",
+        "query": "makeup setting spray",
+        "foot": ""
+      },
+      {
+        "title": "Compact powder",
+        "sub": "Touch-up ke liye purse mein",
+        "vo": "चार, compact powder.",
+        "query": "compact powder for oily skin",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "SHAADI",
+      "vo": "SHAADI comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Kajal, lip tint, setting spray aur compact: shaadi functions ke 4 basics, sab budget range mein. Prices change hote rehte hain, Amazon pe check karo.",
+    "hashtags": [
+      "#weddingmakeup",
+      "#budgetmakeup",
+      "#amazonhaul",
+      "#makeupindia",
+      "#aiinfluencer"
+    ]
+  },
+  {
     "id": 4,
     "status": "queued",
     "format": "compare",
@@ -262,6 +315,59 @@
     ]
   },
   {
+    "id": 24,
+    "status": "queued",
+    "format": "haul",
+    "set": "shelf",
+    "kicker": "Winter night haul",
+    "hook": {
+      "text": "Winter night routine: 4 budget picks",
+      "vo": "Winter night haul! चार budget picks।"
+    },
+    "cards": [
+      {
+        "title": "Overnight lip mask",
+        "sub": "Subah soft lips",
+        "vo": "एक, overnight lip mask.",
+        "query": "overnight lip sleeping mask",
+        "foot": ""
+      },
+      {
+        "title": "Hyaluronic serum",
+        "sub": "Dry skin ko hydration",
+        "vo": "दो, hyaluronic serum.",
+        "query": "hyaluronic acid serum",
+        "foot": ""
+      },
+      {
+        "title": "Ceramide night cream",
+        "sub": "Barrier ko support",
+        "vo": "तीन, ceramide night cream.",
+        "query": "ceramide night cream",
+        "foot": ""
+      },
+      {
+        "title": "Hand cream",
+        "sub": "Rukhe haathon ke liye",
+        "vo": "चार, hand cream.",
+        "query": "hand cream for dry hands",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "NIGHT",
+      "vo": "NIGHT comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Lip mask, hyaluronic serum, ceramide cream aur hand cream: winter nights ke liye 4 budget basics. Pehli baar koi active? Patch test zaroor.",
+    "hashtags": [
+      "#nightroutine",
+      "#winterskincare",
+      "#budgetskincare",
+      "#amazonhaul",
+      "#aiinfluencer"
+    ]
+  },
+  {
     "id": 7,
     "status": "queued",
     "format": "list",
@@ -385,6 +491,59 @@
       "#giftideas",
       "#christmasgifts",
       "#giftsunder500"
+    ]
+  },
+  {
+    "id": 25,
+    "status": "queued",
+    "format": "haul",
+    "set": "mirror",
+    "kicker": "Gift haul",
+    "hook": {
+      "text": "Usse gift dena hai? 4 budget ideas",
+      "vo": "Gift haul! चार budget ideas।"
+    },
+    "cards": [
+      {
+        "title": "Mini perfume set",
+        "sub": "Try karne ke liye perfect",
+        "vo": "एक, mini perfume set.",
+        "query": "mini perfume set for women",
+        "foot": ""
+      },
+      {
+        "title": "Lip balm combo",
+        "sub": "Har bag mein kaam aaye",
+        "vo": "दो, lip balm combo.",
+        "query": "lip balm combo pack",
+        "foot": ""
+      },
+      {
+        "title": "Sheet mask pack",
+        "sub": "Self-care night",
+        "vo": "तीन, sheet mask pack.",
+        "query": "sheet mask pack",
+        "foot": ""
+      },
+      {
+        "title": "Satin scrunchies",
+        "sub": "Baalon pe gentle",
+        "vo": "चार, satin scrunchies.",
+        "query": "satin scrunchies",
+        "foot": ""
+      }
+    ],
+    "cta": {
+      "keyword": "GIFT",
+      "vo": "GIFT comment करो, link DM में! महँगा नहीं, smart लो!"
+    },
+    "caption_body": "Mini perfumes, lip balm combo, sheet masks aur satin scrunchies: budget mein cute gift ideas. Christmas, birthday ya Secret Santa, sab ke liye.",
+    "hashtags": [
+      "#giftideas",
+      "#giftsforher",
+      "#secretsanta",
+      "#amazonhaul",
+      "#aiinfluencer"
     ]
   },
   {

@@ -57,6 +57,31 @@ def scene_paths(item):
     return [ANAYA_DIR / s for s in item.get("scenes", []) if (ANAYA_DIR / s).exists()]
 
 
+SETS_DIR = ROOT / "assets" / "sets"     # Anaya's fixed "filming locations" (empty rooms, no people)
+SET_ROTATION = ["vanity", "shelf", "mirror"]
+
+
+def set_path(item):
+    """Fixed location for this Reel: item["set"] (a name in assets/sets/), or one picked by Reel id.
+    "set": "" turns it off (plain pastel background)."""
+    name = item.get("set")
+    if name is None:
+        names = [n for n in SET_ROTATION if (SETS_DIR / f"{n}.jpg").exists()]
+        name = names[item["id"] % len(names)] if names else ""
+    p = SETS_DIR / f"{name}.jpg"
+    return p if name and p.exists() else None
+
+
+def stage(item, pal, seed, blur=14, veil=0.35):
+    """Slide background: Anaya's fixed set (softened so text stays readable), else the pastel pattern."""
+    p = set_path(item)
+    return scene_bg(p, blur=blur, veil=veil, fade=False) if p else background(pal, seed)
+
+
+def is_haul(item):
+    return item.get("format") == "haul"
+
+
 def _cover(im, w, h):
     k = max(w / im.width, h / im.height)
     im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
@@ -64,7 +89,7 @@ def _cover(im, w, h):
     return im.crop((x, y, x + w, y + h))
 
 
-def scene_bg(path, blur=0, veil=0):
+def scene_bg(path, blur=0, veil=0, fade=True):
     """Anaya picture filling the 1080x1920 frame; optional blur and white veil (for card slides).
     Portrait-ish pictures (e.g. 4:5) are shown full width at the top over a blurred copy of themselves."""
     im = Image.open(path).convert("RGB")
@@ -85,12 +110,12 @@ def scene_bg(path, blur=0, veil=0):
         im = im.filter(ImageFilter.GaussianBlur(blur))
     if veil:
         im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), veil)
-    # soft dark fade at the bottom so the text stays readable over the photo
-    fade = Image.new("L", (1, H), 0)
-    for yy in range(H):
-        t = max(0.0, (yy - H * 0.45) / (H * 0.55))
-        fade.putpixel((0, yy), int(150 * t ** 1.4))
-    im.paste((40, 12, 32), (0, 0), fade.resize((W, H)))
+    if fade:  # soft dark fade at the bottom so white text stays readable over the photo
+        mask = Image.new("L", (1, H), 0)
+        for yy in range(H):
+            t = max(0.0, (yy - H * 0.45) / (H * 0.55))
+            mask.putpixel((0, yy), int(150 * t ** 1.4))
+        im.paste((40, 12, 32), (0, 0), mask.resize((W, H)))
     return im
 
 
@@ -301,7 +326,7 @@ def polaroid(photo, title, pal, angle, badge=None):
 # --- slides --------------------------------------------------------------------
 def slide_hook_anaya(item, pal, cfg, face):
     """Hook slide with Anaya: her polaroid (with AI sticker) + first product, hook text below."""
-    img = background(pal, item["id"])
+    img = stage(item, pal, item["id"], blur=8, veil=0.3)
     header(img, pal, cfg)
     d = ImageDraw.Draw(img)
     y = 250
@@ -348,6 +373,7 @@ def slide_cta_scene(item, pal, cfg, path):
     d = ImageDraw.Draw(img)
     ai_sticker(d, W - RIGHT_SAFE - 10, TOP_SAFE + 200, pal)
     top = 780
+    signature(d, cfg, pal, top - 90, on_photo=True)
     d.rounded_rectangle((LEFT, top, W - RIGHT_SAFE, CAP_Y - 20), 44, fill=(255, 255, 255))
     y = draw_lines(d, ["Links chahiye? Comment karo"], font(48, "Bold"), top + 34, pal["ink"])
     y = pill(d, item["cta"]["keyword"].upper(), font(112), CENTER_X, y + 6, pal["accent"], (255, 255, 255), 56, 14)
@@ -356,7 +382,56 @@ def slide_cta_scene(item, pal, cfg, path):
     return img
 
 
+def slide_hook_haul(item, pal, cfg):
+    """Haul hook: Anaya's polaroid + the whole haul fanned out like a stack she just unboxed."""
+    img = stage(item, pal, item["id"], blur=6, veil=0.25)
+    header(img, pal, cfg)
+    d = ImageDraw.Draw(img)
+    y = pill(d, clean(item.get("kicker") or "Amazon haul").upper(), font(46), CENTER_X, 250,
+             pal["accent"], (255, 255, 255)) + 30
+    face = anaya_photo(item["id"], 360)
+    if face is not None:
+        pol = polaroid(face, "Anaya", pal, angle=-5)
+        shadowed_paste(img, pol, LEFT - 30, y)
+        d = ImageDraw.Draw(img)
+        ai_sticker(d, LEFT - 30 + pol.width - 60, y + 60, pal)
+    cards = item.get("cards", [])[:4]
+    spots = [(520, -10), (735, 90), (530, 270), (745, 370)]  # right-hand column, zig-zag stack
+    for i in reversed(range(len(cards))):  # draw #1 last so it sits on top
+        ph = product_image(cards[i], 210, 210, pal, item["id"] * 13 + i)
+        mini = polaroid(ph, "", pal, angle=(8, -6, 6, -8)[i], badge=i + 1)
+        sx, sy = spots[i]
+        shadowed_paste(img, mini, min(sx, W - mini.width - 10), y + sy)
+    d = ImageDraw.Draw(img)
+    fnt, lines = fit(d, clean(item["hook"]["text"]), 92, 58, TEXT_W, 2)
+    yy = CAP_Y - 30 - len(lines) * line_h(fnt, 0.92)
+    draw_lines(d, lines, fnt, yy, pal["ink"], 0.92, stroke=9, stroke_fill=(255, 255, 255))
+    return img
+
+
+def slide_card_haul(item, idx, pal, cfg):
+    """One haul item: big polaroid, 'n/4' counter, one short line. Meant to be on screen ~2 s."""
+    card = item["cards"][idx]
+    img = stage(item, pal, item["id"] * 31 + idx, blur=12, veil=0.3)
+    header(img, pal, cfg)
+    d = ImageDraw.Draw(img)
+    pill(d, f"{idx + 1}/{len(item['cards'])}", font(44), CENTER_X, 220, pal["accent"], (255, 255, 255), 30, 6)
+    photo = product_image(card, 640, 560, pal, item["id"] * 13 + idx)
+    pol = polaroid(photo, clean(card["title"]), pal, angle=(-3 if idx % 2 else 3))
+    shadowed_paste(img, pol, CENTER_X - pol.width // 2, 290)
+    d = ImageDraw.Draw(img)
+    y = 290 + pol.height + 6
+    if card.get("sub") and y + 70 < CAP_Y:
+        sf, sl = fit(d, clean(card["sub"]), 44, 34, TEXT_W - 60, 1, "SemiBold")
+        bh = line_h(sf, 0.9) + 26
+        d.rounded_rectangle((LEFT, y, W - RIGHT_SAFE, y + bh), 30, fill=(255, 255, 255))
+        draw_lines(d, sl, sf, y + 8, pal["ink"], 0.9)
+    return img
+
+
 def slide_hook(item, pal, cfg):
+    if is_haul(item):
+        return slide_hook_haul(item, pal, cfg)
     scenes = scene_paths(item)
     if scenes:
         return slide_scene(item, pal, cfg, scenes[0], item["hook"]["text"])
@@ -387,12 +462,14 @@ def slide_hook(item, pal, cfg):
 
 
 def slide_card(item, idx, pal, cfg):
+    if is_haul(item):
+        return slide_card_haul(item, idx, pal, cfg)
     card = item["cards"][idx]
     scenes = scene_paths(item)
     if scenes:  # blurred Anaya picture behind the product card
         img = scene_bg(scenes[(idx + 1) % len(scenes)], blur=22, veil=0.45)
     else:
-        img = background(pal, item["id"] * 31 + idx)
+        img = stage(item, pal, item["id"] * 31 + idx)
     header(img, pal, cfg)
     size = 600
     photo = product_image(card, size, size - 60, pal, item["id"] * 13 + idx)
@@ -414,15 +491,31 @@ def slide_card(item, idx, pal, cfg):
     return img
 
 
+def signature(d, cfg, pal, y, on_photo=False):
+    """Anaya's catchphrase, e.g. 'Mehenga nahi, smart lo!' with a heart."""
+    text = clean(cfg.get("catchphrase", ""))
+    if not text:
+        return y
+    f = font(50)
+    w = d.textlength(text, font=f)
+    x = CENTER_X - w / 2 + 18
+    fill, stroke = ((255, 255, 255), pal["ink"]) if on_photo else (pal["accent"], (255, 255, 255))
+    d.text((x, y), text, font=f, fill=fill, stroke_width=7, stroke_fill=stroke)
+    heart(d, int(x - 32), int(y + line_h(f) * 0.55), 15, pal["accent"])
+    return y + line_h(f)
+
+
 def slide_cta(item, pal, cfg):
     scenes = scene_paths(item)
     if scenes and not item["cta"].get("lines"):
         return slide_cta_scene(item, pal, cfg, scenes[-1])
-    img = background(pal, item["id"] * 97)
+    img = stage(item, pal, item["id"] * 97, blur=16, veil=0.45)
     header(img, pal, cfg)
     d = ImageDraw.Draw(img)
     custom = item["cta"].get("lines")
     y = 300
+    if not custom:
+        y = signature(d, cfg, pal, 228) + 22
     cards = item.get("cards", [])[:3]
     if cards and not custom:  # row of mini polaroids
         n, size = len(cards), 230
@@ -516,12 +609,16 @@ async def tts(text, out, voice, rate):
     return words
 
 
-def build_segments(item):
+def build_segments(item, cfg=None):
+    cfg = cfg or {}
     segs = [("hook", item["hook"]["vo"])]
     for i, c in enumerate(item["cards"]):
         segs.append((("card", i), c["vo"]))
     kw = item["cta"]["keyword"]
-    segs.append(("cta", item["cta"].get("vo") or f"Comment करो {kw}, link DM में भेज दूँगी।"))
+    vo = item["cta"].get("vo")
+    if not vo:  # default CTA ends with Anaya's signature line (same words every Reel = recognisable)
+        vo = f"Comment करो {kw}, link DM में भेज दूँगी। {cfg.get('catchphrase_vo', '')}".strip()
+    segs.append(("cta", vo))
     return segs
 
 
@@ -529,13 +626,14 @@ def render(item, out_path, cfg=None):
     cfg = cfg or load_config()
     pal = PALETTES[item["id"] % len(PALETTES)]
     ff = ffmpeg_exe()
-    voice, rate = cfg.get("voice", "hi-IN-SwaraNeural"), cfg.get("voice_rate", "+22%")
+    voice = cfg.get("voice", "hi-IN-SwaraNeural")
+    rate = item.get("voice_rate") or (cfg.get("haul_voice_rate", "+32%") if is_haul(item) else cfg.get("voice_rate", "+22%"))
     out_path = pathlib.Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         seg_files = []
-        for n, (kind, vo) in enumerate(build_segments(item)):
+        for n, (kind, vo) in enumerate(build_segments(item, cfg)):
             if kind == "hook":
                 img = slide_hook(item, pal, cfg)
             elif kind == "cta":
@@ -545,9 +643,13 @@ def render(item, out_path, cfg=None):
             png, mp3, mp4 = tmp / f"s{n}.png", tmp / f"s{n}.mp3", tmp / f"s{n}.mp4"
             img.save(png)
             words = asyncio.run(tts(vo, mp3, voice, rate))
-            dur = max(media_duration(mp3) + 0.35, 2.4)
+            haul = is_haul(item)
+            dur = max(media_duration(mp3) + (0.2 if haul else 0.35), 1.8 if haul else 2.4)
             frames = int(dur * FPS) + 1
-            zoom = "min(zoom+0.0004,1.04)" if n % 2 == 0 else "if(eq(on,0),1.04,max(zoom-0.0004,1))"
+            if haul:  # hard cut + slow push-in on every item, like a try-on haul reel
+                zoom = "min(zoom+0.0012,1.08)"
+            else:
+                zoom = "min(zoom+0.0004,1.04)" if n % 2 == 0 else "if(eq(on,0),1.04,max(zoom-0.0004,1))"
             caps = caption_events(words, dur, pal, tmp, f"s{n}")
             inputs, chain = ["-i", str(png), "-i", str(mp3)], []
             last = "base"

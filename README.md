@@ -18,6 +18,13 @@ This repo makes and posts faceless Hinglish budget-beauty Reels automatically, u
 
 The Reel's `id` is its number on the link page ("#12 in bio").
 
+Optional fields:
+- `"format": "haul"`: a 3 s hook (Anaya + a stack of 4 products), then exactly 4 cards at about 2 s each with hard cuts and push-ins, and a faster voice (`haul_voice_rate`). Keep each card `vo` to 2–4 words.
+- `"set"`: Anaya's fixed location, `vanity`, `shelf` or `mirror` (files in `assets/sets/`). If left out, it rotates by `id`; `""` turns it off and uses the pastel pattern.
+- `"voice_rate"`: overrides the voice speed for this Reel only.
+
+Persona: the `catchphrase` / `catchphrase_vo` fields in `config.json` close every default CTA, and the catchphrase also appears on the CTA slide and in the caption. The full character bible is `../ANAYA_CHARACTER.md`.
+
 Rules every Reel follows:
 - The `Ad • Affiliate • AI voiceover` label is on screen for the whole Reel (ASCI).
 - Every caption starts with `#Ad | Affiliate link` and includes the Amazon disclosure.
