@@ -41,7 +41,7 @@ h2{{font-size:1.02rem;margin:0 0 10px}}h2 b{{color:var(--accent)}}
 section:target{{outline:3px solid var(--accent)}}.empty{{text-align:center;color:var(--muted)}}
 </style></head><body><main>
 <header><h1>{brand}</h1><div>{handle}</div></header>
-<div class="note">#Ad | These are affiliate links: I earn a small commission at no extra cost to you. {AMAZON_DISCLOSURE} Prices change, so always check the price on Amazon. Voiceovers in our Reels are AI-generated.</div>
+<div class="note">#Ad | These are affiliate links: I earn a small commission at no extra cost to you. {AMAZON_DISCLOSURE} Prices change, so always check the price on Amazon. Anaya is our AI glow guide: the voiceovers in our Reels are AI-generated.</div>
 <input id="q" type="search" inputmode="numeric" placeholder="Reel number (e.g. 12) ya product" aria-label="Search">
 {body}
 </main><script>
