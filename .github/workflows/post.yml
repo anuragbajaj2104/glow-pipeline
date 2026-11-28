@@ -1,0 +1,64 @@
+name: Post Reel
+
+on:
+  schedule:
+    # 12:30, 18:30 and 21:30 IST (UTC+5:30). GitHub may start scheduled runs a few minutes late.
+    - cron: "0 7 * * *"
+    - cron: "0 13 * * *"
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render only, don't publish"
+        type: boolean
+        default: false
+      trial:
+        description: "Publish as a Trial Reel (non-followers only)"
+        type: boolean
+        default: false
+      reel_id:
+        description: "Specific Reel number (blank = next in queue)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Render and publish
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          TRIAL: ${{ inputs.trial && '1' || '0' }}
+          REEL_ID: ${{ inputs.reel_id }}
+        run: python src/post_next.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel
+          path: out/*.mp4
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Save queue and link page
+        if: always()
+        run: |
+          git config user.name "glow-bot"
+          git config user.email "glow-bot@users.noreply.github.com"
+          git add content docs state
+          git diff --cached --quiet && exit 0
+          git commit -m "Post Reel (automated)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

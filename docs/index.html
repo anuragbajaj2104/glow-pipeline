@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow Under 499: Shop the Reels</title>
+<meta name="description" content="Budget skincare and beauty finds from @glowunder499. Affiliate links.">
+<style>
+:root{--bg:#fff5f8;--card:#fff;--ink:#4a122c;--muted:#7a5566;--accent:#d6336c;--line:#f5d3df}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1016;--card:#2a1720;--ink:#ffe3ee;--muted:#c79aad;--accent:#ff6b9d;--line:#3d2430}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;margin-bottom:12px}h1{font-size:1.5rem;margin:.2em 0}
+.note{font-size:.8rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;margin:8px 0 16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px}
+h2{font-size:1.02rem;margin:0 0 10px}h2 b{color:var(--accent)}
+.btn{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.btn span{display:block;font-weight:600}.btn small{color:var(--muted)}.btn:active{transform:scale(.99)}
+section:target{outline:3px solid var(--accent)}.empty{text-align:center;color:var(--muted)}
+</style></head><body><main>
+<header><h1>Glow Under 499</h1><div>@glowunder499</div></header>
+<div class="note">#Ad | These are affiliate links: I earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices change, so always check the price on Amazon. Voiceovers in our Reels are AI-generated.</div>
+<input id="q" type="search" inputmode="numeric" placeholder="Reel number (e.g. 12) ya product" aria-label="Search">
+<p class="empty">First picks coming soon ✨</p>
+</main><script>
+const q=document.getElementById('q');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
+document.querySelectorAll('section').forEach(s=>{s.style.display=!v||s.dataset.n===v||s.textContent.toLowerCase().includes(v)?'':'none'})});
+</script></body></html>

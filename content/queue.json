@@ -1,0 +1,263 @@
+[
+  {
+    "id": 1, "status": "queued", "format": "list", "kicker": "Winter special",
+    "hook": {"text": "Winter skincare: budget routine", "vo": "सर्दी में skin dry? ये budget routine save करो।"},
+    "cards": [
+      {"title": "Gentle hydrating face wash", "sub": "Skin ka natural oil nahi chheenta", "vo": "एक, gentle hydrating face wash.", "query": "gentle hydrating face wash"},
+      {"title": "Ceramide moisturiser", "sub": "Skin barrier ko support karta hai", "vo": "दो, ceramide moisturiser.", "query": "ceramide moisturiser"},
+      {"title": "Lip balm", "sub": "Roz lagao, fati lips se bacho", "vo": "तीन, lip balm, रोज़।", "query": "lip balm for dry lips"},
+      {"title": "Cracked heel cream", "sub": "Raat ko lagao, upar se socks", "vo": "चार, heel cream, रात को।", "query": "cracked heel cream"}
+    ],
+    "cta": {"keyword": "WINTER"},
+    "caption_body": "Gentle face wash, ceramide moisturiser, lip balm aur heel cream: winter ke 4 basics. Sab budget mein milte hain.",
+    "hashtags": ["#winterskincare", "#budgetskincare", "#skincareindia", "#amazonfinds"]
+  },
+  {
+    "id": 2, "status": "queued", "format": "decoder", "kicker": "Ingredient decoder",
+    "hook": {"text": "Ceramide kya hai? 30 second mein samjho", "vo": "Ceramide क्या है? तीस second में समझो।"},
+    "cards": [
+      {"title": "Skin ki deewar ka cement", "sub": "Ceramides skin cells ko jode rakhte hain", "vo": "सोचो skin एक दीवार है। Ceramide उसका cement है।", "query": "ceramide moisturiser"},
+      {"title": "Winter mein kam ho jaate hain", "sub": "Isliye dryness aur kheechav", "vo": "सर्दी में barrier कमज़ोर होता है, इसलिए dryness.", "query": "ceramide cream for dry skin"},
+      {"title": "Label pe 'ceramide' dhundo", "sub": "Moisturiser lete waqt ingredient list padho", "vo": "Moisturiser लेते वक्त label पर ceramide ढूंढो।", "query": "ceramide face moisturizer"}
+    ],
+    "cta": {"keyword": "CERAMIDE"},
+    "caption_body": "Ceramides = skin barrier ka cement. Dry winter skin ke liye moisturiser lete waqt label pe ceramide check karo.",
+    "hashtags": ["#ceramide", "#skincareingredients", "#dryskin", "#skincareindia"]
+  },
+  {
+    "id": 3, "status": "queued", "format": "tips", "kicker": "Sale season",
+    "hook": {"text": "Sale mein beauty products kharidne se pehle ye 3 cheezein", "vo": "Sale में beauty products खरीदने से पहले ये तीन चीज़ें check करो।"},
+    "cards": [
+      {"title": "Rating 4 star se upar", "sub": "Aur reviews hazaaron mein ho", "vo": "एक, rating चार star से ऊपर, और reviews हज़ारों में।", "query": "beauty bestsellers", "url": "https://www.amazon.in/gp/bestsellers/beauty"},
+      {"title": "Expiry aur seller check karo", "sub": "Trusted seller se hi lo", "vo": "दो, seller और expiry check करो।", "query": "skincare"},
+      {"title": "Wishlist pehle se banao", "sub": "Sale mein jaldi decide ho jaata hai", "vo": "तीन, wishlist पहले से बनाओ। Sale में time बचेगा।", "query": "skincare combo"}
+    ],
+    "cta": {"keyword": "SALE"},
+    "caption_body": "Rating, seller, wishlist: sale mein ye 3 checks paisa bachate hain. Bestsellers list link mein.",
+    "hashtags": ["#salealert", "#beautydeals", "#amazonsale", "#skincareindia"]
+  },
+  {
+    "id": 4, "status": "queued", "format": "compare", "kicker": "Mehenga vs budget",
+    "hook": {"text": "Mehenga vs budget moisturiser: farak kaise pakdo?", "vo": "महंगा या budget moisturiser? Farak ऐसे पकड़ो।"},
+    "cards": [
+      {"title": "Pehle 5 ingredients dekho", "sub": "Wahi product ka zyada hissa hote hain", "vo": "Label पर पहले पाँच ingredients देखो। वही सबसे ज़्यादा होते हैं।", "query": "ceramide moisturiser"},
+      {"title": "Kaam ke ingredients", "sub": "Ceramide, hyaluronic acid, glycerin", "vo": "Ceramide, hyaluronic acid, glycerin. ये काम के हैं।", "query": "hyaluronic acid moisturiser"},
+      {"title": "Fragrance kam = sensitive skin ke liye better", "sub": "Sensitive skin? Fragrance-free chuno", "vo": "Sensitive skin है? Fragrance-free चुनो।", "query": "fragrance free moisturiser"},
+      {"title": "Same ingredients, kam price?", "sub": "To budget wala lo", "vo": "Ingredients same हैं तो budget वाला लो।", "query": "budget moisturiser dry skin"}
+    ],
+    "cta": {"keyword": "COMPARE"},
+    "caption_body": "Price nahi, ingredient list compare karo. Pehle 5 ingredients sabse important.",
+    "hashtags": ["#skincaretips", "#budgetskincare", "#moisturiser", "#skincareindia"]
+  },
+  {
+    "id": 5, "status": "queued", "format": "list", "kicker": "Shaadi season",
+    "hook": {"text": "Shaadi season, budget tight? Ye 4 glow essentials", "vo": "Shaadi season है और budget tight? ये चार glow essentials देखो।"},
+    "cards": [
+      {"title": "Tinted sunscreen", "sub": "Day function ke liye light coverage", "vo": "Tinted sunscreen. Day function के लिए light coverage.", "query": "tinted sunscreen"},
+      {"title": "Kajal", "sub": "Ek stroke, poora look", "vo": "Kajal. एक stroke, पूरा look.", "query": "smudge proof kajal"},
+      {"title": "Lip and cheek tint", "sub": "Ek product, do kaam", "vo": "Lip and cheek tint. एक product, दो काम।", "query": "lip and cheek tint"},
+      {"title": "Makeup setting spray", "sub": "Lambe function mein makeup tike", "vo": "Setting spray, ताकि लंबे function में makeup टिके।", "query": "makeup setting spray"}
+    ],
+    "cta": {"keyword": "SHAADI"},
+    "caption_body": "Wedding guest look ke liye 4 basics: tinted sunscreen, kajal, lip & cheek tint, setting spray.",
+    "hashtags": ["#weddingseason", "#weddingguestmakeup", "#budgetmakeup", "#makeupindia"]
+  },
+  {
+    "id": 6, "status": "queued", "format": "myth", "kicker": "Myth vs fact",
+    "hook": {"text": "Winter mein sunscreen ki zaroorat nahi? Galat!", "vo": "सर्दी में sunscreen की ज़रूरत नहीं? ये myth है।"},
+    "cards": [
+      {"title": "UV rays sardi mein bhi hoti hain", "sub": "Dhoop kam lage, UV kam nahi hota", "vo": "UV rays सर्दी में भी होती हैं।", "query": "sunscreen spf 50"},
+      {"title": "Spray sunscreen", "sub": "Myntra pe searches 80% upar", "vo": "Spray sunscreen आजकल बहुत trend में है।", "query": "spray sunscreen"},
+      {"title": "Tinted sunscreen", "sub": "Sunscreen + halki coverage", "vo": "और tinted sunscreen, protection के साथ light coverage.", "query": "tinted sunscreen"}
+    ],
+    "cta": {"keyword": "SPF"},
+    "caption_body": "UV rays winter mein bhi hoti hain. Spray aur tinted sunscreens is season trending hain.",
+    "hashtags": ["#sunscreen", "#winterskincare", "#skincaremyths", "#skincareindia"]
+  },
+  {
+    "id": 7, "status": "queued", "format": "list", "kicker": "Chhota budget",
+    "hook": {"text": "Rs 299 ke andar milne wali 4 beauty cheezein", "vo": "दो सौ निन्यानवे रुपये के अंदर मिलने वाली चार beauty चीज़ें।"},
+    "cards": [
+      {"title": "Lip balm", "sub": "Bahut options Rs 299 se kam", "vo": "Lip balm.", "query": "lip balm"},
+      {"title": "Kajal", "sub": "Daily use ka hero", "vo": "Kajal.", "query": "kajal"},
+      {"title": "Sheet masks", "sub": "Function se pehle quick glow", "vo": "Sheet mask.", "query": "sheet mask"},
+      {"title": "Hair mask sachets", "sub": "Try karne ka sasta tareeka", "vo": "और hair mask sachet.", "query": "hair mask"}
+    ],
+    "cta": {"keyword": "299"},
+    "caption_body": "Lip balm, kajal, sheet mask, hair mask: in sab ke bahut options Rs 299 se kam mein milte hain. Price check karke lo.",
+    "hashtags": ["#under299", "#budgetbeauty", "#amazonfinds", "#beautyindia"]
+  },
+  {
+    "id": 8, "status": "queued", "format": "trend", "kicker": "Trend alert",
+    "hook": {"text": "'Bloss' trend kya hai?", "vo": "Bloss trend क्या है? चलो समझते हैं।"},
+    "cards": [
+      {"title": "Gloss + balm = bloss", "sub": "Shine bhi, hydration bhi", "vo": "Gloss और balm मिलाओ, बन गया bloss.", "query": "tinted lip balm gloss"},
+      {"title": "Glass-finish tinted balm", "sub": "Glossy look, balm jaisa feel", "vo": "Glass finish वाले tinted balm सबसे popular हैं।", "query": "glass tint lip balm"},
+      {"title": "Lip oil", "sub": "Dewy lips ka trend", "vo": "और lip oil भी इसी trend का हिस्सा है।", "query": "lip oil"}
+    ],
+    "cta": {"keyword": "BLOSS"},
+    "caption_body": "Bloss = gloss + balm. Glossy finish with balm hydration. 2026 ka lip trend.",
+    "hashtags": ["#bloss", "#liptrend", "#lipoil", "#makeupindia"]
+  },
+  {
+    "id": 9, "status": "queued", "format": "gift", "kicker": "Gift guide",
+    "hook": {"text": "Secret Santa budget Rs 500? Ye gifts sabko pasand aate hain", "vo": "Secret Santa का budget पाँच सौ रुपये? ये gifts सबको पसंद आते हैं।"},
+    "cards": [
+      {"title": "Solid perfume", "sub": "Chhota, cute, travel-friendly", "vo": "Solid perfume.", "query": "solid perfume"},
+      {"title": "Mini body care set", "sub": "Lotion + body wash combo", "vo": "Mini body care set.", "query": "body care gift set"},
+      {"title": "Lip tint set", "sub": "2-3 shades ek box mein", "vo": "Lip tint set.", "query": "lip tint set"}
+    ],
+    "cta": {"keyword": "GIFT"},
+    "caption_body": "Secret Santa ke safe picks: solid perfume, mini body care set, lip tint set.",
+    "hashtags": ["#secretsanta", "#giftideas", "#christmasgifts", "#giftsunder500"]
+  },
+  {
+    "id": 10, "status": "queued", "format": "routine", "kicker": "Dry skin routine",
+    "hook": {"text": "Dry skin? Bas 3 steps", "vo": "Dry skin है? बस तीन steps."},
+    "cards": [
+      {"title": "Step 1: Gentle cleanser", "sub": "Foaming harsh wale nahi", "vo": "Step one, gentle cleanser.", "query": "gentle cleanser dry skin"},
+      {"title": "Step 2: Hyaluronic serum", "sub": "Halki geeli skin pe lagao", "vo": "Step two, hyaluronic serum, हल्की गीली skin पर।", "query": "hyaluronic acid serum"},
+      {"title": "Step 3: Ceramide cream", "sub": "Moisture ko lock karo", "vo": "Step three, ceramide cream से moisture lock करो।", "query": "ceramide cream"}
+    ],
+    "cta": {"keyword": "DRY"},
+    "caption_body": "Cleanser, hyaluronic serum (damp skin pe), ceramide cream. Simple aur budget-friendly.",
+    "hashtags": ["#dryskin", "#skincareroutine", "#hyaluronicacid", "#skincareindia"]
+  },
+  {
+    "id": 11, "status": "queued", "format": "list", "kicker": "K-beauty",
+    "hook": {"text": "K-beauty try karna hai? Budget mein shuru karo", "vo": "K-beauty try करना है पर महंगा लगता है? ऐसे शुरू करो।"},
+    "cards": [
+      {"title": "Hydrating toner", "sub": "K-beauty routine ka pehla step", "vo": "Hydrating toner से शुरू करो।", "query": "korean hydrating toner"},
+      {"title": "Essence", "sub": "Halka, watery hydration", "vo": "फिर essence.", "query": "korean essence"},
+      {"title": "Sheet mask pack", "sub": "Sabse sasta K-beauty entry", "vo": "और sheet masks, सबसे सस्ता entry.", "query": "korean sheet mask pack"}
+    ],
+    "cta": {"keyword": "KBEAUTY"},
+    "caption_body": "Myntra pe K-beauty demand 200% badhi hai. Shuruaat toner, essence aur sheet masks se karo.",
+    "hashtags": ["#kbeauty", "#koreanskincare", "#budgetskincare", "#skincareindia"]
+  },
+  {
+    "id": 12, "status": "queued", "format": "trend", "kicker": "Trending now",
+    "hook": {"text": "Is winter India mein ye 4 beauty cheezein trend kar rahi hain", "vo": "इस winter India में ये चार beauty चीज़ें trend कर रही हैं।"},
+    "cards": [
+      {"title": "K-beauty toners", "sub": "Myntra: demand +200%", "vo": "K-beauty, demand दो सौ percent ऊपर।", "query": "korean toner"},
+      {"title": "Spray sunscreen", "sub": "Searches +80%", "vo": "Spray sunscreen.", "query": "spray sunscreen"},
+      {"title": "Vitamin C serum", "sub": "Amazon searches 35x", "vo": "Vitamin C serum.", "query": "vitamin c serum"},
+      {"title": "Hair masks", "sub": "Winter frizz ke liye", "vo": "और hair masks.", "query": "hair mask"}
+    ],
+    "cta": {"keyword": "TREND"},
+    "caption_body": "Myntra aur Amazon ki 2026 reports ke hisaab se: K-beauty, spray sunscreen, vitamin C serum aur hair masks trend mein hain.",
+    "hashtags": ["#beautytrends", "#trending", "#skincareindia", "#amazonfinds"]
+  },
+  {
+    "id": 13, "status": "queued", "format": "decoder", "kicker": "Ingredient decoder",
+    "hook": {"text": "Niacinamide vs Vitamin C: kab kya?", "vo": "Niacinamide या Vitamin C? कब क्या लगाएं?"},
+    "cards": [
+      {"title": "Niacinamide", "sub": "Oil aur pores ke liye popular", "vo": "Niacinamide, oily skin और pores के लिए popular.", "query": "niacinamide serum"},
+      {"title": "Vitamin C", "sub": "Glow aur dullness ke liye popular", "vo": "Vitamin C, glow और dullness के लिए popular.", "query": "vitamin c serum"},
+      {"title": "Dono chahiye?", "sub": "Subah Vitamin C, raat ko niacinamide", "vo": "दोनों चाहिए? सुबह Vitamin C, रात को niacinamide.", "query": "face serum combo"}
+    ],
+    "cta": {"keyword": "SERUM"},
+    "caption_body": "Niacinamide: oil & pores. Vitamin C: glow. Dono use karne hain to subah-raat split kar lo. Naya serum ho to patch test zaroor karo.",
+    "hashtags": ["#niacinamide", "#vitaminc", "#skincareingredients", "#skincareindia"]
+  },
+  {
+    "id": 14, "status": "queued", "format": "list", "kicker": "Bridesmaid kit",
+    "hook": {"text": "Bridesmaid ho? Bag mein ye 4 cheezein rakho", "vo": "Bridesmaid हो? Bag में ये चार चीज़ें रखो।"},
+    "cards": [
+      {"title": "Blotting papers", "sub": "Photos mein shine nahi", "vo": "Blotting papers.", "query": "blotting paper for face"},
+      {"title": "Mini setting spray", "sub": "Touch-up ke liye", "vo": "Mini setting spray.", "query": "mini setting spray"},
+      {"title": "Safety pins + bobby pins", "sub": "Saree emergency ke liye", "vo": "Safety pins और bobby pins.", "query": "safety pins bobby pins kit"},
+      {"title": "Lip tint", "sub": "Ek swipe, fresh look", "vo": "और एक lip tint.", "query": "lip tint"}
+    ],
+    "cta": {"keyword": "KIT"},
+    "caption_body": "Blotting papers, mini setting spray, pins aur lip tint. Bridesmaid emergency kit ready.",
+    "hashtags": ["#bridesmaid", "#weddingseason", "#makeupkit", "#indianwedding"]
+  },
+  {
+    "id": 15, "status": "queued", "format": "tips", "kicker": "Underrated",
+    "hook": {"text": "Winter ka sabse underrated product", "vo": "Winter का सबसे underrated product?"},
+    "cards": [
+      {"title": "Foot cream", "sub": "Fati hui heels ke liye", "vo": "Foot cream. फटी हुई heels के लिए।", "query": "foot cream cracked heels"},
+      {"title": "Raat ko lagao", "sub": "Upar se cotton socks pehno", "vo": "रात को लगाओ, ऊपर से cotton socks.", "query": "cotton socks women"},
+      {"title": "Urea ya shea butter dekho", "sub": "Label pe ye ingredients common hain", "vo": "Label पर urea या shea butter देखो।", "query": "urea foot cream"}
+    ],
+    "cta": {"keyword": "HEELS"},
+    "caption_body": "Foot cream + socks, raat ko. Label pe urea ya shea butter dekho.",
+    "hashtags": ["#crackedheels", "#footcare", "#winterskincare", "#selfcare"]
+  },
+  {
+    "id": 16, "status": "queued", "format": "gift", "kicker": "Gift guide",
+    "hook": {"text": "Mummy ke liye gift? Body care set jo sach mein use hoga", "vo": "Mummy के लिए gift? ऐसा body care set जो सच में use होगा।"},
+    "cards": [
+      {"title": "Body lotion gift set", "sub": "Winter mein roz kaam aayega", "vo": "Body lotion gift set.", "query": "body lotion gift set"},
+      {"title": "Hand cream set", "sub": "Kitchen ke baad dry haathon ke liye", "vo": "Hand cream set.", "query": "hand cream gift set"},
+      {"title": "Shea body butter", "sub": "Rich, winter-friendly", "vo": "या shea body butter.", "query": "shea body butter"}
+    ],
+    "cta": {"keyword": "MUMMY"},
+    "caption_body": "Practical gifts jo use bhi honge: body lotion set, hand cream set, shea body butter.",
+    "hashtags": ["#giftformom", "#giftideas", "#bodycare", "#christmasgifts"]
+  },
+  {
+    "id": 17, "status": "queued", "format": "compare", "kicker": "Mehenga vs budget",
+    "hook": {"text": "Body butter: luxury vs budget. Label pe kya dekhein?", "vo": "Body butter, luxury या budget? Label पर ये देखो।"},
+    "cards": [
+      {"title": "Shea butter list mein upar ho", "sub": "Jitna upar, utna zyada", "vo": "Shea butter list में जितना ऊपर, उतना ज़्यादा।", "query": "shea body butter"},
+      {"title": "Fragrance-free option", "sub": "Sensitive skin ke liye", "vo": "Sensitive skin है तो fragrance-free.", "query": "fragrance free body butter"},
+      {"title": "Size vs price compare karo", "sub": "Per 100g price dekho", "vo": "और per hundred gram price compare करो।", "query": "body butter 200g"}
+    ],
+    "cta": {"keyword": "BUTTER"},
+    "caption_body": "Brand nahi, label padho: shea butter list mein upar, fragrance-free option, aur per 100g price.",
+    "hashtags": ["#bodybutter", "#sheabutter", "#budgetskincare", "#bodycare"]
+  },
+  {
+    "id": 18, "status": "queued", "format": "list", "kicker": "Hair care",
+    "hook": {"text": "Winter hair frizz? Ye 3 cheezein try karo", "vo": "Winter में hair frizz? ये तीन चीज़ें देखो।"},
+    "cards": [
+      {"title": "Hair mask", "sub": "Hafte mein ek baar", "vo": "Hair mask, हफ्ते में एक बार।", "query": "hair mask for dry hair"},
+      {"title": "Leave-in serum", "sub": "Dhone ke baad thoda sa", "vo": "Leave-in serum, धोने के बाद थोड़ा सा।", "query": "hair serum frizz"},
+      {"title": "Silk scrunchie", "sub": "Baal kam tootein", "vo": "और silk scrunchie.", "query": "silk scrunchies"}
+    ],
+    "cta": {"keyword": "HAIR"},
+    "caption_body": "Hair mask (weekly), leave-in serum, silk scrunchie. Winter frizz ke liye simple trio.",
+    "hashtags": ["#haircare", "#frizzyhair", "#winterhaircare", "#hairindia"]
+  },
+  {
+    "id": 19, "status": "queued", "format": "gift", "kicker": "Gift for him",
+    "hook": {"text": "Gift for him? Men's skincare kits trending hain", "vo": "उसके लिए gift? Men's skincare kits trend में हैं।"},
+    "cards": [
+      {"title": "Men's grooming kit", "sub": "Myntra pe men's skincare orders +78%", "vo": "Men's grooming kit.", "query": "men grooming kit gift"},
+      {"title": "Face wash + moisturiser combo", "sub": "Simple aur useful", "vo": "Face wash और moisturiser combo.", "query": "men face wash moisturiser combo"},
+      {"title": "Beard care set", "sub": "Oil + balm", "vo": "या beard care set.", "query": "beard oil balm kit"}
+    ],
+    "cta": {"keyword": "HIM"},
+    "caption_body": "Myntra pe men's skincare orders 78% badhe hain. Grooming kit, face wash combo ya beard set.",
+    "hashtags": ["#giftforhim", "#mensgrooming", "#giftideas", "#christmasgifts"]
+  },
+  {
+    "id": 20, "status": "queued", "format": "tips", "kicker": "Sale prep",
+    "hook": {"text": "Year-end sale se pehle beauty wishlist bana lo", "vo": "Year end sale से पहले beauty wishlist बना लो।"},
+    "cards": [
+      {"title": "Sunscreen", "sub": "Saal bhar chahiye", "vo": "Sunscreen.", "query": "sunscreen"},
+      {"title": "Moisturiser", "sub": "Bada size, better value", "vo": "Moisturiser.", "query": "moisturiser large"},
+      {"title": "Shampoo + conditioner", "sub": "Combo packs dekho", "vo": "Shampoo conditioner combo.", "query": "shampoo conditioner combo"},
+      {"title": "Body lotion", "sub": "400ml+ jumbo packs", "vo": "और jumbo body lotion.", "query": "body lotion 600ml"}
+    ],
+    "cta": {"keyword": "WISHLIST"},
+    "caption_body": "Jo cheezein saal bhar use hoti hain, wahi sale mein stock karo. Wishlist abhi bana lo.",
+    "hashtags": ["#yearendsale", "#wishlist", "#beautydeals", "#amazonsale"]
+  },
+  {
+    "id": 21, "status": "queued", "format": "recap", "kicker": "Week recap",
+    "hook": {"text": "Winter ke 5 must-haves: ek list mein", "vo": "Winter के पाँच must-haves, एक list में।"},
+    "cards": [
+      {"title": "Ceramide moisturiser", "sub": "#1 dry skin ke liye", "vo": "Ceramide moisturiser.", "query": "ceramide moisturiser"},
+      {"title": "Sunscreen", "sub": "Haan, winter mein bhi", "vo": "Sunscreen.", "query": "sunscreen spf 50"},
+      {"title": "Lip balm", "sub": "Roz", "vo": "Lip balm.", "query": "lip balm"},
+      {"title": "Foot cream", "sub": "Raat ko", "vo": "Foot cream.", "query": "foot cream"},
+      {"title": "Hair mask", "sub": "Hafte mein ek baar", "vo": "और hair mask.", "query": "hair mask"}
+    ],
+    "cta": {"keyword": "TOP"},
+    "caption_body": "Is hafte ke saare tips ek list mein. Save karo.",
+    "hashtags": ["#winteressentials", "#skincareindia", "#budgetskincare", "#amazonfinds"]
+  }
+]
