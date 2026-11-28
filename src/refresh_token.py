@@ -10,7 +10,11 @@ from instagram import Instagram
 
 
 def main():
-    new, expires = Instagram().refresh_token()
+    ig = Instagram()
+    if ig.system_user:
+        print(f"System-user token (never expires). Token OK for @{ig.me().get('username')}.")
+        return 0
+    new, expires = ig.refresh_token()
     print(f"Token refreshed, valid for {int(expires or 0) // 86400} more days.")
     if not os.environ.get("GH_TOKEN"):
         print("GH_PAT secret missing: can't save the new token. Add it, or refresh manually.")

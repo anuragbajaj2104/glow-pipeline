@@ -1,4 +1,10 @@
-"""Minimal client for the official Instagram API with Instagram Login (graph.instagram.com)."""
+"""Minimal client for the official Instagram API.
+
+Two token types are supported:
+- System-user token from "API setup with Unified login" (never expires). Needs the
+  Instagram account ID (config.json "ig_user_id" or env IG_USER_ID); uses graph.facebook.com.
+- Instagram-login token (60 days). No account ID needed; uses graph.instagram.com.
+"""
 import os
 import pathlib
 import time
@@ -17,8 +23,12 @@ class Instagram:
         self.token = token or os.environ.get("IG_ACCESS_TOKEN", "").strip()
         if not self.token:
             raise InstagramError("IG_ACCESS_TOKEN is not set")
-        self.version = version or load_config().get("graph_version", "v23.0")
-        self.base = f"https://graph.instagram.com/{self.version}"
+        cfg = load_config()
+        self.version = version or cfg.get("graph_version", "v26.0")
+        self.ig_id = (os.environ.get("IG_USER_ID") or str(cfg.get("ig_user_id", ""))).strip()
+        self.system_user = bool(self.ig_id)
+        host = "graph.facebook.com" if self.system_user else "graph.instagram.com"
+        self.base = f"https://{host}/{self.version}"
         self._me = None
 
     def _req(self, method, path, **kw):
@@ -37,12 +47,16 @@ class Instagram:
 
     def me(self):
         if not self._me:
-            self._me = self._req("GET", "me", params={"fields": "user_id,username"})
+            if self.system_user:
+                d = self._req("GET", self.ig_id, params={"fields": "id,username"})
+                self._me = {"user_id": d["id"], "username": d.get("username")}
+            else:
+                self._me = self._req("GET", "me", params={"fields": "user_id,username"})
         return self._me
 
     @property
     def user_id(self):
-        return self.me()["user_id"]
+        return self.ig_id or self.me()["user_id"]
 
     # Publishing --------------------------------------------------------------
     def publish_reel(self, video_path, caption, trial=False, share_to_feed=True):
@@ -93,8 +107,15 @@ class Instagram:
 
     def private_reply(self, comment_id, text):
         """Send one DM to the person who wrote this comment (allowed within 7 days of the comment)."""
-        return self._req("POST", f"{self.user_id}/messages",
-                         json={"recipient": {"comment_id": comment_id}, "message": {"text": text}})
+        body = {"recipient": {"comment_id": comment_id}, "message": {"text": text}}
+        try:
+            return self._req("POST", f"{self.user_id}/messages", json=body)
+        except InstagramError:
+            # Facebook-login style setups send Instagram DMs through the linked Facebook Page.
+            page = str(load_config().get("fb_page_id", "")).strip()
+            if not page:
+                raise
+            return self._req("POST", f"{page}/messages", json=body)
 
     def reply_to_comment(self, comment_id, text):
         return self._req("POST", f"{comment_id}/replies", data={"message": text})
