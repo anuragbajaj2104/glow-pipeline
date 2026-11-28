@@ -235,12 +235,12 @@ def slide_hook(item, pal, cfg):
     if kicker:
         bow(d, CENTER_X, y + 6, 22, pal["accent"], pal["accent2"])
         y = pill(d, kicker.upper(), font(46), CENTER_X, y + 50, pal["accent"], (255, 255, 255)) + 30
-    fnt, lines = fit(d, clean(item["hook"]["text"]), 116, 70, TEXT_W, 4)
+    fnt, lines = fit(d, clean(item["hook"]["text"]), 100, 64, TEXT_W, 3)
     y = draw_lines(d, lines, fnt, y, pal["ink"], 0.92, stroke=8, stroke_fill=(255, 255, 255)) + 10
-    # product teaser: small fan of the first two products
+    # product teaser: small fan of the first two products (show the product in the first frame)
     cards = item.get("cards", [])[:2]
     room = CAP_Y - 20 - y
-    if cards and room > 300:
+    if cards and room > 260:
         size = min(320, room - 130)  # polaroid frame + tilt add ~120 px
         for i, c in enumerate(cards):
             ph = product_image(c, size, size, pal, item["id"] * 7 + i)
