@@ -195,8 +195,9 @@ def slide_card(item, idx, total, pal, cfg):
     y = draw_lines(d, lines, fnt, y, pal[2], 1.05) + 40
     if l2:
         y = draw_lines(d, l2, f2, y, (90, 90, 90), 1.15) + 50
-    foot = clean(card.get("foot") or "Check today's price")
-    draw_lines(d, [foot], f3, y, pal[3])
+    foot = clean(card.get("foot", "Check today's price"))  # "foot": "" hides it
+    if foot:
+        draw_lines(d, [foot], f3, y, pal[3])
     return img
 
 
@@ -204,6 +205,15 @@ def slide_cta(item, pal, cfg):
     img = background(pal, item["id"] * 97)
     d = ImageDraw.Draw(img)
     header(d, pal, cfg)
+    custom = item["cta"].get("lines")
+    if custom:  # e.g. the intro Reel: [["Follow karo", 72], ...]
+        y = 600
+        for i, (text, size) in enumerate(custom):
+            if i == 1:
+                y = pill(d, clean(text), font("Bold", size), CENTER_X, y, pal[3], pal[4], 50, 22) + 50
+            else:
+                y = draw_lines(d, [clean(text)], font("SemiBold", size), y, pal[2]) + 30
+        return img
     f = font("SemiBold", 64)
     y = draw_lines(d, ["Links chahiye?"], f, 560, pal[2]) + 40
     y = draw_lines(d, ["Comment karo"], font("Medium", 56), y, pal[2]) + 30

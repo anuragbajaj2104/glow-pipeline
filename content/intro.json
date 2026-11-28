@@ -1,0 +1,11 @@
+{
+  "id": 0, "status": "manual", "format": "intro", "kicker": "Start here",
+  "hook": {"text": "Hi, main Anaya hoon: your AI glow guide", "vo": "Hi! मैं Anaya हूँ, आपकी AI glow guide."},
+  "cards": [
+    {"title": "Main kya karti hoon?", "sub": "Budget skincare aur makeup finds, Hinglish mein", "vo": "मैं budget skincare और makeup finds बताती हूँ, Hinglish में।", "query": "skincare", "foot": ""},
+    {"title": "Main AI hoon", "sub": "Products khud use nahi karti. Ingredients, reviews aur trends padh ke batati hoon", "vo": "मैं AI हूँ। Products खुद use नहीं करती, ingredients, reviews और trends पढ़ के बताती हूँ।", "query": "skincare", "foot": ""},
+    {"title": "Links kahan milenge?", "sub": "Bio mein numbered link page, ya Reel pe keyword comment karo", "vo": "Links bio में हैं, या Reel पर keyword comment करो।", "query": "skincare", "foot": ""}
+  ],
+  "cta": {"keyword": "FOLLOW", "vo": "Roz नए finds के लिए follow कर लो!",
+          "lines": [["Roz naye finds ke liye", 60], ["FOLLOW", 120], ["@glowup.with.anaya", 52]]}
+}
