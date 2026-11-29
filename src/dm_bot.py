@@ -23,7 +23,14 @@ def main():
     state = load_json(STATE, {"replied": []})
     replied = set(state["replied"])
     ig = Instagram()
-    me = ig.me()
+    try:
+        me = ig.me()
+    except InstagramError as e:
+        if "API access blocked" in str(e):
+            print("::error::Meta has blocked API access for this token/app (not a code bug). "
+                  "Check developers.facebook.com (app 'Anaya Poster' status/alerts), the 'Anaya Bajaj' "
+                  "Facebook account, and Business Support Home for restrictions. Details: " + str(e))
+        raise
     now = dt.datetime.now(dt.timezone.utc)
     sent = 0
     for item in load_queue():
@@ -33,7 +40,13 @@ def main():
         if now - posted > dt.timedelta(days=7):
             continue
         kw = re.compile(rf"\b{re.escape(item['cta']['keyword'])}\b", re.I)
-        for c in ig.comments(item["media_id"]):
+        try:
+            comments = ig.comments(item["media_id"])
+        except InstagramError as e:
+            # Reel deleted/removed or not readable: skip it instead of failing the whole run.
+            print(f"::warning::Skipping Reel #{item.get('id')} ({item.get('permalink', '')}): {e}")
+            continue
+        for c in comments:
             if c["id"] in replied or sent >= MAX_PER_RUN:
                 continue
             if c.get("username") == me.get("username") or not kw.search(c.get("text", "")):
